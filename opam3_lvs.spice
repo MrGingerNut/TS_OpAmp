@@ -1,0 +1,28 @@
+* amp3etapas: netlist de esquematico para LVS (mismos dispositivos que el layout)
+.subckt amp3etapas VDD VSS INP INN VOUT
+* polarizacion
+XRref VDD VBN VSS sky130_fd_pr__res_xhigh_po_0p35 L=21 mult=1
+XMB1 VBN VBN VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=4 W=20 nf=4 m=1
+XMB2 VBP VBN VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=4 W=20 nf=4 m=1
+XMB3 VBP VBP VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=4 W=40 nf=8 m=1
+XMB4 VCN VBP VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=4 W=40 nf=8 m=1
+XMB5 VCN VCN VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=2 W=2 nf=1 m=1
+* etapa 1 (M1..M4 partidos en dos mitades en el layout, en paralelo)
+XM3 V1 VBP VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=4 W=40 nf=8 m=1
+XM4 D1 VBP VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=4 W=40 nf=8 m=1
+XM1 V1 INP TAIL TAIL sky130_fd_pr__nfet_g5v0d10v5 L=2 W=40 nf=8 m=1
+XM2 D1 INN TAIL TAIL sky130_fd_pr__nfet_g5v0d10v5 L=2 W=40 nf=8 m=1
+XM5C TAIL VCN X5 X5 sky130_fd_pr__nfet_g5v0d10v5 L=2 W=40 nf=8 m=1
+XM5 X5 VBN VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=4 W=40 nf=8 m=1
+* etapa 2
+XM6 V2T V1 VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=4 W=80 nf=16 m=1
+XMD1 V2T V2T V2 V2 sky130_fd_pr__nfet_g5v0d10v5 L=1 W=10 nf=2 m=1
+XMD2 V2B V2B V2 V2 sky130_fd_pr__pfet_g5v0d10v5 L=1 W=20 nf=4 m=1
+XM7 V2B VBN VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=4 W=40 nf=8 m=1
+XRz V1 VZ VSS sky130_fd_pr__res_high_po_0p35 L=3.3 mult=1
+XCc1 VZ V2 sky130_fd_pr__cap_mim_m3_1 W=27.5 L=27.5 MF=1 m=1
+XCc2 VZ V2 sky130_fd_pr__cap_mim_m3_1 W=27.5 L=27.5 MF=1 m=1
+* etapa 3
+XMON VDD V2T VOUT VOUT sky130_fd_pr__nfet_g5v0d10v5 L=1 W=20 nf=4 m=1
+XMOP VSS V2B VOUT VOUT sky130_fd_pr__pfet_g5v0d10v5 L=1 W=40 nf=8 m=1
+.ends

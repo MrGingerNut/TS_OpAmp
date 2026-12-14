@@ -58,4 +58,4 @@ tran 0.1u 300u
 plot v(inp) v(vout)
 .endc
 "}
-C {/foss/designs/proyecto/amp3etapas.sym} 300 0 0 0 {name=x1}
+C {opam3.sym} 300 0 0 0 {name=x1}

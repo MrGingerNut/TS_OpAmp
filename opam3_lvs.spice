@@ -1,5 +1,5 @@
 * amp3etapas: netlist de esquematico para LVS (mismos dispositivos que el layout)
-.subckt amp3etapas VDD VSS INP INN VOUT
+.subckt opam3 VDD VSS INP INN VOUT
 * polarizacion
 XRref VDD VBN VSS sky130_fd_pr__res_xhigh_po_0p35 L=21 mult=1
 XMB1 VBN VBN VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=4 W=20 nf=4 m=1

@@ -5,13 +5,8 @@ V {}
 S {}
 F {}
 E {}
-T {VG} 25 30 0 0 0.25 0.25 {}
-T {M1 10/2 DUT (cambia W/L aqui)} 250 -10 0 0 0.22 0.22 {}
-T {VD} 425 -20 0 0 0.25 0.25 {}
-T {tb_nfet: caracterizacion nfet_g5v0d10v5 (W=10 L=2)} -950 620 0 0 0.5 0.5 {}
-N 0 80 0 100 {lab=GND}
-N 0 0 0 20 {lab=G}
-N 0 0 180 0 {lab=G}
+N 110 80 110 100 {lab=GND}
+N 110 0 110 20 {lab=G}
 N 220 0 240 0 {lab=GND}
 N 240 0 240 30 {lab=GND}
 N 220 30 240 30 {lab=GND}
@@ -20,9 +15,10 @@ N 220 -100 220 -30 {lab=D}
 N 220 -100 400 -100 {lab=D}
 N 400 -100 400 -30 {lab=D}
 N 400 30 400 100 {lab=GND}
-C {devices/vsource.sym} 0 50 0 0 {name=VG value=1.1}
-C {devices/gnd.sym} 0 100 0 0 {name=lg1 lab=GND}
-C {lab_pin.sym} 0 0 0 0 {name=p2 sig_type=std_logic lab=G}
+N 110 0 180 -0 {lab=G}
+C {devices/vsource.sym} 110 50 0 0 {name=VG value=1.1}
+C {devices/gnd.sym} 110 100 0 0 {name=lg1 lab=GND}
+C {lab_pin.sym} 110 0 0 0 {name=p2 sig_type=std_logic lab=G}
 C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym} 200 0 0 0 {name=M1
 W=10
 L=2
@@ -41,7 +37,7 @@ C {devices/gnd.sym} 220 100 0 0 {name=lg4 lab=GND}
 C {lab_pin.sym} 220 -100 0 0 {name=p5 sig_type=std_logic lab=D}
 C {devices/vsource.sym} 400 0 0 0 {name=VD value=0.9}
 C {devices/gnd.sym} 400 100 0 0 {name=lg7 lab=GND}
-C {code_shown.sym} -950 -800 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -750 -290 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all

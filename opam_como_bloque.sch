@@ -6,8 +6,6 @@ S {}
 F {}
 E {}
 T {VIN} 145 40 0 0 0.25 0.25 {}
-T {Rf} 585 40 0 0 0.25 0.25 {}
-T {tb_amp3etapas_bloque: op amp como bloque (subcircuito), seguidor con Rf y CL} -950 620 0 0 0.5 0.5 {}
 N 0 -120 0 -100 {lab=GND}
 N 0 -200 0 -180 {lab=VDD}
 N 0 -200 300 -200 {lab=VDD}
@@ -25,6 +23,97 @@ N 560 90 560 150 {lab=INN}
 N 200 150 560 150 {lab=INN}
 N 200 20 200 150 {lab=INN}
 N 200 20 220 20 {lab=INN}
+N 750 -120 750 -100 {lab=GND}
+N 750 -200 750 -180 {lab=#net1}
+N 750 -200 1050 -200 {lab=#net1}
+N 1050 -200 1050 -60 {lab=#net1}
+N 750 150 750 170 {lab=GND}
+N 750 230 750 250 {lab=#net2}
+N 750 250 1050 250 {lab=#net2}
+N 1050 60 1050 250 {lab=#net2}
+N 870 90 870 110 {lab=GND}
+N 870 -20 870 30 {lab=#net3}
+N 870 -20 970 -20 {lab=#net3}
+N 1130 0 1310 0 {lab=VOUT2}
+N 1310 0 1310 30 {lab=VOUT2}
+N 1310 90 1310 150 {lab=#net4}
+N 950 150 1310 150 {lab=#net4}
+N 950 20 950 150 {lab=#net4}
+N 950 20 970 20 {lab=#net4}
+N 1310 150 1310 180 {lab=#net4}
+N 0 460 0 480 {lab=GND}
+N 0 380 0 400 {lab=#net5}
+N 0 380 300 380 {lab=#net5}
+N 300 380 300 520 {lab=#net5}
+N 0 730 0 750 {lab=GND}
+N 0 810 0 830 {lab=#net6}
+N 0 830 300 830 {lab=#net6}
+N 300 640 300 830 {lab=#net6}
+N 120 730 120 750 {lab=GND}
+N 380 580 560 580 {lab=VOUT3}
+N 560 580 560 610 {lab=VOUT3}
+N 190 600 220 600 {lab=#net7}
+N 120 660 120 670 {lab=#net8}
+N 190 560 220 560 {lab=GND}
+N 190 600 190 730 {lab=#net7}
+N 120 600 190 600 {lab=#net7}
+N 190 730 560 730 {lab=#net7}
+N 560 670 560 730 {lab=#net7}
+N 750 460 750 480 {lab=GND}
+N 750 380 750 400 {lab=#net9}
+N 750 380 1050 380 {lab=#net9}
+N 1050 380 1050 520 {lab=#net9}
+N 750 730 750 750 {lab=GND}
+N 750 810 750 830 {lab=#net10}
+N 750 830 1050 830 {lab=#net10}
+N 1050 640 1050 830 {lab=#net10}
+N 870 730 870 750 {lab=GND}
+N 1130 580 1310 580 {lab=VOUT4}
+N 1310 580 1310 610 {lab=VOUT4}
+N 940 600 970 600 {lab=#net11}
+N 870 660 870 670 {lab=#net12}
+N 940 560 970 560 {lab=GND}
+N 940 600 940 730 {lab=#net11}
+N 870 600 940 600 {lab=#net11}
+N 940 730 1310 730 {lab=#net11}
+N 1310 670 1310 730 {lab=#net11}
+N 1500 -120 1500 -100 {lab=GND}
+N 1500 -200 1500 -180 {lab=#net13}
+N 1500 -200 1800 -200 {lab=#net13}
+N 1800 -200 1800 -60 {lab=#net13}
+N 1500 150 1500 170 {lab=GND}
+N 1500 230 1500 250 {lab=#net14}
+N 1500 250 1800 250 {lab=#net14}
+N 1800 60 1800 250 {lab=#net14}
+N 1620 150 1620 170 {lab=GND}
+N 1880 0 2060 0 {lab=VOUT5}
+N 2060 0 2060 30 {lab=VOUT5}
+N 1690 20 1720 20 {lab=#net15}
+N 1620 80 1620 90 {lab=#net16}
+N 1690 -20 1720 -20 {lab=GND}
+N 1690 20 1690 150 {lab=#net15}
+N 1620 20 1690 20 {lab=#net15}
+N 1690 150 2060 150 {lab=#net15}
+N 2060 90 2060 150 {lab=#net15}
+N 1500 460 1500 480 {lab=GND}
+N 1500 380 1500 400 {lab=#net17}
+N 1500 380 1800 380 {lab=#net17}
+N 1800 380 1800 520 {lab=#net17}
+N 1500 730 1500 750 {lab=GND}
+N 1500 810 1500 830 {lab=#net18}
+N 1500 830 1800 830 {lab=#net18}
+N 1800 640 1800 830 {lab=#net18}
+N 1430 620 1430 640 {lab=GND}
+N 1880 580 2060 580 {lab=VOUT6}
+N 2060 580 2060 610 {lab=VOUT6}
+N 2060 670 2060 730 {lab=#net19}
+N 1700 730 2060 730 {lab=#net19}
+N 1700 600 1700 730 {lab=#net19}
+N 1700 600 1720 600 {lab=#net19}
+N 2060 730 2060 760 {lab=#net19}
+N 1430 560 1450 560 {lab=#net20}
+N 1510 560 1720 560 {lab=#net21}
+N 1540 620 1540 630 {lab=#net22}
 C {devices/vsource.sym} 0 -150 0 0 {name=VDD value=1.8}
 C {devices/gnd.sym} 0 -100 0 0 {name=lg2 lab=GND}
 C {lab_pin.sym} 0 -200 0 0 {name=p3 sig_type=std_logic lab=VDD}
@@ -37,7 +126,7 @@ C {lab_pin.sym} 120 -20 0 0 {name=p9 sig_type=std_logic lab=INP}
 C {lab_pin.sym} 500 0 0 0 {name=p10 sig_type=std_logic lab=VOUT}
 C {devices/res.sym} 560 60 0 0 {name=Rf value=10k footprint=1206 device=resistor m=1}
 C {lab_pin.sym} 200 150 0 0 {name=p14 sig_type=std_logic lab=INN}
-C {code_shown.sym} -350 -750 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -700 -120 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
@@ -59,3 +148,70 @@ plot v(inp) v(vout)
 .endc
 "}
 C {opam3.sym} 300 0 0 0 {name=x1}
+C {devices/vsource.sym} 750 -150 0 0 {name=VDD1 value=1.8}
+C {devices/gnd.sym} 750 -100 0 0 {name=lg1 lab=GND}
+C {devices/vsource.sym} 750 200 0 0 {name=VSS1 value=1.8}
+C {devices/gnd.sym} 750 150 0 0 {name=lg3 lab=GND}
+C {devices/vsource.sym} 870 60 0 0 {name=VIN1 value="dc 0 ac 1 sin(0 10m 10k)"}
+C {devices/gnd.sym} 870 110 0 0 {name=lg4 lab=GND}
+C {lab_pin.sym} 1250 0 0 0 {name=p5 sig_type=std_logic lab=VOUT2}
+C {devices/res.sym} 1310 60 0 0 {name=Rf1 value=10k footprint=1206 device=resistor m=1}
+C {opam3.sym} 1050 0 0 0 {name=x2}
+C {devices/res.sym} 1310 210 0 0 {name=Rf2 value=1k footprint=1206 device=resistor m=1}
+C {devices/gnd.sym} 1310 240 0 0 {name=lg6 lab=GND}
+C {devices/vsource.sym} 0 430 0 0 {name=VDD2 value=1.8}
+C {devices/gnd.sym} 0 480 0 0 {name=lg7 lab=GND}
+C {devices/vsource.sym} 0 780 0 0 {name=VSS2 value=1.8}
+C {devices/gnd.sym} 0 730 0 0 {name=lg9 lab=GND}
+C {devices/vsource.sym} 120 700 0 0 {name=VIN2 value="dc 0 ac 1 sin(0 10m 10k)"}
+C {devices/gnd.sym} 120 750 0 0 {name=lg10 lab=GND}
+C {lab_pin.sym} 500 580 0 0 {name=p1 sig_type=std_logic lab=VOUT3}
+C {devices/res.sym} 560 640 0 0 {name=Rf3 value=10k footprint=1206 device=resistor m=1}
+C {opam3.sym} 300 580 0 0 {name=x3}
+C {devices/res.sym} 120 630 0 0 {name=Rf4 value=1k footprint=1206 device=resistor m=1}
+C {devices/gnd.sym} 190 560 0 0 {name=lg12 lab=GND}
+C {devices/vsource.sym} 750 430 0 0 {name=VDD3 value=1.8}
+C {devices/gnd.sym} 750 480 0 0 {name=lg11 lab=GND}
+C {devices/vsource.sym} 750 780 0 0 {name=VSS3 value=1.8}
+C {devices/gnd.sym} 750 730 0 0 {name=lg13 lab=GND}
+C {devices/vsource.sym} 870 700 0 0 {name=VIN3 value="dc 0 ac 1 sin(0 10m 10k)"}
+C {devices/gnd.sym} 870 750 0 0 {name=lg14 lab=GND}
+C {lab_pin.sym} 1250 580 0 0 {name=p2 sig_type=std_logic lab=VOUT4}
+C {opam3.sym} 1050 580 0 0 {name=x4}
+C {devices/res.sym} 870 630 0 0 {name=Rf6 value=1k footprint=1206 device=resistor m=1}
+C {devices/gnd.sym} 940 560 0 0 {name=lg15 lab=GND}
+C {capa.sym} 1310 640 0 0 {name=C1
+m=1
+value=10n
+footprint=1206
+device="ceramic capacitor"}
+C {devices/vsource.sym} 1500 -150 0 0 {name=VDD4 value=1.8}
+C {devices/gnd.sym} 1500 -100 0 0 {name=lg16 lab=GND}
+C {devices/vsource.sym} 1500 200 0 0 {name=VSS4 value=1.8}
+C {devices/gnd.sym} 1500 150 0 0 {name=lg17 lab=GND}
+C {devices/vsource.sym} 1620 120 0 0 {name=VIN4 value="dc 0 ac 1 sin(0 10m 10k)"}
+C {devices/gnd.sym} 1620 170 0 0 {name=lg18 lab=GND}
+C {lab_pin.sym} 2000 0 0 0 {name=p4 sig_type=std_logic lab=VOUT5}
+C {opam3.sym} 1800 0 0 0 {name=x5}
+C {devices/res.sym} 2060 60 0 0 {name=Rf5 value=1k footprint=1206 device=resistor m=1}
+C {devices/gnd.sym} 1690 -20 0 0 {name=lg19 lab=GND}
+C {capa.sym} 1620 50 0 0 {name=C2
+m=1
+value=10n
+footprint=1206
+device="ceramic capacitor"}
+C {devices/vsource.sym} 1500 430 0 0 {name=VDD5 value=1.8}
+C {devices/gnd.sym} 1500 480 0 0 {name=lg20 lab=GND}
+C {devices/vsource.sym} 1500 780 0 0 {name=VSS5 value=1.8}
+C {devices/gnd.sym} 1500 730 0 0 {name=lg21 lab=GND}
+C {devices/vsource.sym} 1430 590 0 0 {name=VIN5 value="dc 0 ac 1 sin(0 10m 10k)"}
+C {devices/gnd.sym} 1430 640 0 0 {name=lg22 lab=GND}
+C {lab_pin.sym} 2000 580 0 0 {name=p7 sig_type=std_logic lab=VOUT6}
+C {devices/res.sym} 2060 640 0 0 {name=Rf7 value=10k footprint=1206 device=resistor m=1}
+C {opam3.sym} 1800 580 0 0 {name=x6}
+C {devices/res.sym} 2060 790 0 0 {name=Rf8 value=1k footprint=1206 device=resistor m=1}
+C {devices/gnd.sym} 2060 820 0 0 {name=lg23 lab=GND}
+C {devices/vsource.sym} 1540 660 0 0 {name=VIN6 value="dc 0 ac 1 sin(0 5m 5k)"}
+C {devices/gnd.sym} 1540 690 0 0 {name=lg24 lab=GND}
+C {devices/res.sym} 1540 590 0 0 {name=Rf9 value=10k footprint=1206 device=resistor m=1}
+C {devices/res.sym} 1480 560 1 0 {name=Rf10 value=10k footprint=1206 device=resistor m=1}

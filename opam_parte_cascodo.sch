@@ -5,37 +5,19 @@ V {}
 S {}
 F {}
 E {}
-T {VDD} -925 -320 0 0 0.25 0.25 {}
-T {VSS} -925 430 0 0 0.25 0.25 {}
-T {Rref} -735 -220 0 0 0.25 0.25 {}
-T {MB1 20/4 diodo Iref} -730 440 0 0 0.22 0.22 {}
-T {MB2 20/4} -530 440 0 0 0.22 0.22 {}
-T {MB3 40/4 diodo} -530 -310 0 0 0.22 0.22 {}
-T {MB4 40/4} -330 -310 0 0 0.22 0.22 {}
-T {MB5 2/2 diodo cascodo} -330 440 0 0 0.22 0.22 {}
-T {M5C 40/2 cascodo} 150 190 0 0 0.22 0.22 {}
-T {M5 40/4} 150 440 0 0 0.22 0.22 {}
-T {VAM1} 145 80 0 0 0.25 0.25 {}
-T {MS 40/4 simple (comparacion)} 350 440 0 0 0.22 0.22 {}
-T {VAM2} 345 80 0 0 0.25 0.25 {}
-T {VX} 525 40 0 0 0.25 0.25 {}
-T {tb_cascodo: fuente de corriente cascodo M5C/M5 vs espejo simple MS} -950 620 0 0 0.5 0.5 {}
-N -950 -400 -950 -330 {lab=VDD}
-N -950 -270 -950 -250 {lab=GND}
+T {M5C 40/2 cascodo} -90 190 0 0 0.22 0.22 {}
+N -950 140 -950 210 {lab=VDD}
+N -950 270 -950 290 {lab=GND}
 N -950 390 -950 420 {lab=GND}
 N -950 480 -950 540 {lab=VSS}
-N -950 -400 -760 -400 {lab=VDD}
-N -760 -400 -560 -400 {lab=VDD}
-N -560 -400 -360 -400 {lab=VDD}
-N -360 -400 520 -400 {lab=VDD}
+N -950 140 -760 140 {lab=VDD}
+N -760 140 -560 140 {lab=VDD}
+N -560 140 -360 140 {lab=VDD}
 N -950 540 -760 540 {lab=VSS}
 N -760 540 -560 540 {lab=VSS}
 N -560 540 -360 540 {lab=VSS}
-N -360 540 120 540 {lab=VSS}
-N 120 540 320 540 {lab=VSS}
-N 320 540 520 540 {lab=VSS}
-N -760 -400 -760 -230 {lab=VDD}
-N -760 -170 -760 400 {lab=VBN}
+N -120 540 80 540 {lab=VSS}
+N -760 140 -760 310 {lab=VDD}
 N -760 400 -760 420 {lab=VBN}
 N -760 450 -740 450 {lab=VSS}
 N -740 450 -740 480 {lab=VSS}
@@ -44,67 +26,70 @@ N -800 400 -800 450 {lab=VBN}
 N -760 480 -760 540 {lab=VSS}
 N -800 400 -760 400 {lab=VBN}
 N -760 400 -600 400 {lab=VBN}
-N -600 400 80 400 {lab=VBN}
-N 80 400 280 400 {lab=VBN}
+N -160 400 40 400 {lab=VBN}
 N -560 450 -540 450 {lab=VSS}
 N -540 450 -540 480 {lab=VSS}
 N -560 480 -540 480 {lab=VSS}
 N -600 400 -600 450 {lab=VBN}
 N -560 480 -560 540 {lab=VSS}
-N -560 -300 -540 -300 {lab=VDD}
-N -540 -330 -540 -300 {lab=VDD}
-N -560 -330 -540 -330 {lab=VDD}
-N -560 -400 -560 -330 {lab=VDD}
-N -560 -270 -560 -250 {lab=VBP}
-N -560 -250 -560 420 {lab=VBP}
-N -600 -300 -600 -250 {lab=VBP}
-N -600 -250 -560 -250 {lab=VBP}
-N -560 -250 -400 -250 {lab=VBP}
-N -360 -300 -340 -300 {lab=VDD}
-N -340 -330 -340 -300 {lab=VDD}
-N -360 -330 -340 -330 {lab=VDD}
-N -360 -400 -360 -330 {lab=VDD}
-N -400 -300 -400 -250 {lab=VBP}
-N -360 -270 -360 200 {lab=VCN}
-N -360 200 -360 410 {lab=VCN}
-N -360 410 -360 420 {lab=VCN}
-N -360 450 -340 450 {lab=VSS}
-N -340 450 -340 480 {lab=VSS}
-N -360 480 -340 480 {lab=VSS}
-N -400 410 -400 450 {lab=VCN}
-N -400 410 -360 410 {lab=VCN}
-N -360 480 -360 540 {lab=VSS}
-N -360 200 80 200 {lab=VCN}
-N 120 200 140 200 {lab=X5}
-N 140 200 140 230 {lab=X5}
-N 120 230 140 230 {lab=X5}
-N 120 450 140 450 {lab=VSS}
-N 140 450 140 480 {lab=VSS}
-N 120 480 140 480 {lab=VSS}
-N 120 230 120 300 {lab=X5}
-N 120 300 120 420 {lab=X5}
-N 80 400 80 450 {lab=VBN}
-N 120 480 120 540 {lab=VSS}
-N 120 130 120 170 {lab=DCAS}
-N 320 450 340 450 {lab=VSS}
-N 340 450 340 480 {lab=VSS}
-N 320 480 340 480 {lab=VSS}
-N 280 400 280 450 {lab=VBN}
-N 320 480 320 540 {lab=VSS}
-N 320 130 320 420 {lab=DSIM}
-N 120 0 120 70 {lab=VOUT}
-N 120 0 320 0 {lab=VOUT}
-N 320 0 500 0 {lab=VOUT}
-N 500 0 500 30 {lab=VOUT}
-N 320 0 320 70 {lab=VOUT}
-N 500 90 500 110 {lab=GND}
-C {devices/vsource.sym} -950 -300 0 0 {name=VDD value=1.8}
-C {devices/gnd.sym} -950 -250 0 0 {name=lg1 lab=GND}
+N -560 240 -540 240 {lab=VDD}
+N -540 210 -540 240 {lab=VDD}
+N -560 210 -540 210 {lab=VDD}
+N -560 140 -560 210 {lab=VDD}
+N -560 270 -560 290 {lab=VBP}
+N -600 240 -600 290 {lab=VBP}
+N -600 290 -560 290 {lab=VBP}
+N -560 290 -400 290 {lab=VBP}
+N -360 240 -340 240 {lab=VDD}
+N -340 210 -340 240 {lab=VDD}
+N -360 210 -340 210 {lab=VDD}
+N -360 140 -360 210 {lab=VDD}
+N -400 240 -400 290 {lab=VBP}
+N -360 470 -340 470 {lab=VSS}
+N -340 470 -340 500 {lab=VSS}
+N -360 500 -340 500 {lab=VSS}
+N -400 430 -400 470 {lab=VCN}
+N -400 430 -360 430 {lab=VCN}
+N -120 200 -100 200 {lab=X5}
+N -100 200 -100 230 {lab=X5}
+N -120 230 -100 230 {lab=X5}
+N -120 450 -100 450 {lab=VSS}
+N -100 450 -100 480 {lab=VSS}
+N -120 480 -100 480 {lab=VSS}
+N -120 230 -120 420 {lab=X5}
+N -160 400 -160 450 {lab=VBN}
+N -120 480 -120 540 {lab=VSS}
+N -120 130 -120 170 {lab=#net1}
+N 80 450 100 450 {lab=VSS}
+N 100 450 100 480 {lab=VSS}
+N 80 480 100 480 {lab=VSS}
+N 40 400 40 450 {lab=VBN}
+N 80 480 80 540 {lab=VSS}
+N 80 130 80 420 {lab=#net2}
+N -120 0 -120 70 {lab=VOUT}
+N -120 0 80 0 {lab=VOUT}
+N 80 0 260 0 {lab=VOUT}
+N 260 0 260 30 {lab=VOUT}
+N 80 0 80 70 {lab=VOUT}
+N 260 90 260 110 {lab=GND}
+N -600 400 -160 400 {lab=VBN}
+N -360 500 -360 540 {lab=VSS}
+N -360 430 -360 440 {lab=VCN}
+N -760 370 -760 400 {lab=VBN}
+N -560 290 -560 420 {lab=VBP}
+N -360 350 -360 430 {lab=VCN}
+N -360 540 -120 540 {lab=VSS}
+N -360 350 -240 350 {lab=VCN}
+N -360 270 -360 350 {lab=VCN}
+N -240 200 -240 350 {lab=VCN}
+N -240 200 -160 200 {lab=VCN}
+C {devices/vsource.sym} -950 240 0 0 {name=VDD value=1.8}
+C {devices/gnd.sym} -950 290 0 0 {name=lg1 lab=GND}
 C {devices/vsource.sym} -950 450 0 0 {name=VSS value=1.8}
 C {devices/gnd.sym} -950 390 0 0 {name=lg3 lab=GND}
-C {lab_pin.sym} -950 -400 0 0 {name=p4 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} -950 140 0 0 {name=p4 sig_type=std_logic lab=VDD}
 C {lab_pin.sym} -950 540 0 0 {name=p5 sig_type=std_logic lab=VSS}
-C {devices/res.sym} -760 -200 0 0 {name=Rref value=120k footprint=1206 device=resistor m=1}
+C {devices/res.sym} -760 340 0 0 {name=Rref value=120k footprint=1206 device=resistor m=1}
 C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym} -780 450 0 0 {name=MB1
 W=20
 L=4
@@ -134,7 +119,7 @@ sa=0 sb=0 sd=0
 model=nfet_g5v0d10v5
 spiceprefix=X
 }
-C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/pfet_g5v0d10v5.sym} -580 -300 0 0 {name=MB3
+C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/pfet_g5v0d10v5.sym} -580 240 0 0 {name=MB3
 W=40
 L=4
 nf=1
@@ -148,8 +133,8 @@ sa=0 sb=0 sd=0
 model=pfet_g5v0d10v5
 spiceprefix=X
 }
-C {lab_pin.sym} -600 -250 0 0 {name=p11 sig_type=std_logic lab=VBP}
-C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/pfet_g5v0d10v5.sym} -380 -300 0 0 {name=MB4
+C {lab_pin.sym} -600 290 0 0 {name=p11 sig_type=std_logic lab=VBP}
+C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/pfet_g5v0d10v5.sym} -380 240 0 0 {name=MB4
 W=40
 L=4
 nf=1
@@ -163,7 +148,7 @@ sa=0 sb=0 sd=0
 model=pfet_g5v0d10v5
 spiceprefix=X
 }
-C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym} -380 450 0 0 {name=MB5
+C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym} -380 470 0 0 {name=MB5
 W=2
 L=2
 nf=1
@@ -177,8 +162,8 @@ sa=0 sb=0 sd=0
 model=nfet_g5v0d10v5
 spiceprefix=X
 }
-C {lab_pin.sym} -360 200 0 0 {name=p14 sig_type=std_logic lab=VCN}
-C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym} 100 200 0 0 {name=M5C
+C {lab_pin.sym} -360 350 0 0 {name=p14 sig_type=std_logic lab=VCN}
+C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym} -140 200 0 0 {name=M5C
 W=40
 L=2
 nf=1
@@ -192,7 +177,7 @@ sa=0 sb=0 sd=0
 model=nfet_g5v0d10v5
 spiceprefix=X
 }
-C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym} 100 450 0 0 {name=M5
+C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym} -140 450 0 0 {name=M5
 W=40
 L=4
 nf=1
@@ -206,9 +191,9 @@ sa=0 sb=0 sd=0
 model=nfet_g5v0d10v5
 spiceprefix=X
 }
-C {lab_pin.sym} 120 300 0 0 {name=p17 sig_type=std_logic lab=X5}
-C {devices/vsource.sym} 120 100 0 0 {name=VAM1 value=0}
-C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym} 300 450 0 0 {name=MS
+C {lab_pin.sym} -120 300 0 0 {name=p17 sig_type=std_logic lab=X5}
+C {devices/vsource.sym} -120 100 0 0 {name=VAM1 value=0}
+C {/foss/pdks/sky130A/libs.tech/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym} 60 450 0 0 {name=MS
 W=40
 L=4
 nf=1
@@ -222,11 +207,11 @@ sa=0 sb=0 sd=0
 model=nfet_g5v0d10v5
 spiceprefix=X
 }
-C {devices/vsource.sym} 320 100 0 0 {name=VAM2 value=0}
-C {lab_pin.sym} 500 0 0 0 {name=p21 sig_type=std_logic lab=VOUT}
-C {devices/vsource.sym} 500 60 0 0 {name=VX value=0}
-C {devices/gnd.sym} 500 110 0 0 {name=lg23 lab=GND}
-C {code_shown.sym} -950 -800 0 0 {name=s1 only_toplevel=false value="
+C {devices/vsource.sym} 80 100 0 0 {name=VAM2 value=0}
+C {lab_pin.sym} 260 0 0 0 {name=p21 sig_type=std_logic lab=VOUT}
+C {devices/vsource.sym} 260 60 0 0 {name=VX value=0}
+C {devices/gnd.sym} 260 110 0 0 {name=lg23 lab=GND}
+C {code_shown.sym} -1730 150 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all

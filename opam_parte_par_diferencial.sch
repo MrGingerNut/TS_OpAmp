@@ -5,23 +5,6 @@ V {}
 S {}
 F {}
 E {}
-T {VDD} -925 -320 0 0 0.25 0.25 {}
-T {VSS} -925 430 0 0 0.25 0.25 {}
-T {Rref} -735 -220 0 0 0.25 0.25 {}
-T {MB1 20/4 diodo Iref} -730 440 0 0 0.22 0.22 {}
-T {MB2 20/4} -530 440 0 0 0.22 0.22 {}
-T {MB3 40/4 diodo} -530 -310 0 0 0.22 0.22 {}
-T {MB4 40/4} -330 -310 0 0 0.22 0.22 {}
-T {MB5 2/2 diodo cascodo} -330 440 0 0 0.22 0.22 {}
-T {M3 40/4 fuente I} 50 -310 0 0 0.22 0.22 {}
-T {M4 40/4 fuente I} 65 -310 0 0 0.22 0.22 {}
-T {M1 40/2} 50 -60 0 0 0.22 0.22 {}
-T {M2 40/2} 65 -60 0 0 0.22 0.22 {}
-T {M5C 40/2 cascodo} 150 190 0 0 0.22 0.22 {}
-T {M5 40/4 cola 40uA} 150 440 0 0 0.22 0.22 {}
-T {VCM} 475 80 0 0 0.25 0.25 {}
-T {VID} 475 -190 0 0 0.25 0.25 {}
-T {tb_par_diferencial: par NMOS + fuentes de corriente en drains + cola cascodo} -950 620 0 0 0.5 0.5 {}
 N -950 -400 -950 -330 {lab=VDD}
 N -950 -270 -950 -250 {lab=GND}
 N -950 390 -950 420 {lab=GND}
@@ -31,12 +14,10 @@ N -760 -400 -560 -400 {lab=VDD}
 N -560 -400 -360 -400 {lab=VDD}
 N -360 -400 20 -400 {lab=VDD}
 N 20 -400 220 -400 {lab=VDD}
-N 220 -400 520 -400 {lab=VDD}
 N -950 540 -760 540 {lab=VSS}
 N -760 540 -560 540 {lab=VSS}
 N -560 540 -360 540 {lab=VSS}
 N -360 540 120 540 {lab=VSS}
-N 120 540 520 540 {lab=VSS}
 N -760 -400 -760 -230 {lab=VDD}
 N -760 -170 -760 400 {lab=VBN}
 N -760 400 -760 420 {lab=VBN}
@@ -95,24 +76,20 @@ N 20 -20 40 -20 {lab=TAIL}
 N 200 -50 220 -50 {lab=TAIL}
 N 200 -50 200 -20 {lab=TAIL}
 N 200 -20 220 -20 {lab=TAIL}
-N 20 -270 20 -150 {lab=V1}
-N 20 -150 20 -80 {lab=V1}
-N 220 -270 220 -150 {lab=D1}
-N 220 -150 220 -80 {lab=D1}
+N 20 -270 20 -80 {lab=V1}
+N 220 -270 220 -80 {lab=D1}
 N 20 -20 20 40 {lab=TAIL}
 N 20 40 120 40 {lab=TAIL}
 N 120 40 220 40 {lab=TAIL}
 N 220 -20 220 40 {lab=TAIL}
-N 120 40 120 100 {lab=TAIL}
-N 120 100 120 170 {lab=TAIL}
+N 120 40 120 170 {lab=TAIL}
 N 120 200 140 200 {lab=X5}
 N 140 200 140 230 {lab=X5}
 N 120 230 140 230 {lab=X5}
 N 120 450 140 450 {lab=VSS}
 N 140 450 140 480 {lab=VSS}
 N 120 480 140 480 {lab=VSS}
-N 120 230 120 300 {lab=X5}
-N 120 300 120 420 {lab=X5}
+N 120 230 120 420 {lab=X5}
 N 80 400 80 450 {lab=VBN}
 N 120 480 120 540 {lab=VSS}
 N 260 -50 450 -50 {lab=INN}
@@ -296,7 +273,7 @@ C {devices/vsource.sym} 450 100 0 0 {name=VCM value="dc 0 ac 0"}
 C {devices/gnd.sym} 450 150 0 0 {name=lg27 lab=GND}
 C {devices/vsource.sym} 450 -170 0 0 {name=VID value="dc 0 ac 1"}
 C {lab_pin.sym} -60 -210 0 0 {name=p29 sig_type=std_logic lab=INP}
-C {code_shown.sym} -950 -800 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -1770 -310 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all

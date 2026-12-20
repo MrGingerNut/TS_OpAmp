@@ -5,36 +5,11 @@ V {}
 S {}
 F {}
 E {}
-T {VDD} -925 -320 0 0 0.25 0.25 {}
-T {VSS} -925 430 0 0 0.25 0.25 {}
-T {Rref} -735 -220 0 0 0.25 0.25 {}
-T {MB1 20/4 diodo Iref} -730 440 0 0 0.22 0.22 {}
-T {MB2 20/4} -530 440 0 0 0.22 0.22 {}
-T {MB3 40/4 diodo} -530 -310 0 0 0.22 0.22 {}
-T {MB4 40/4} -330 -310 0 0 0.22 0.22 {}
-T {MB5 2/2 diodo cascodo} -330 440 0 0 0.22 0.22 {}
-T {M3 40/4 fuente I} 50 -310 0 0 0.22 0.22 {}
-T {M4 40/4 fuente I} 70 -310 0 0 0.22 0.22 {}
-T {M1 40/2} 50 -60 0 0 0.22 0.22 {}
-T {M2 40/2} 70 -60 0 0 0.22 0.22 {}
-T {M5C 40/2 cascodo cola} 150 190 0 0 0.22 0.22 {}
-T {M5 40/4 cola 40uA} 150 440 0 0 0.22 0.22 {}
-T {M6 40/4 x2 fuente comun} 550 -310 0 0 0.22 0.22 {}
-T {MD1 10/1} 370 -110 0 0 0.22 0.22 {}
-T {MD2 20/1} 370 70 0 0 0.22 0.22 {}
-T {M7 40/4 carga activa} 550 440 0 0 0.22 0.22 {}
-T {Rz} 425 -70 0 0 0.25 0.25 {}
-T {Cc} 425 40 0 0 0.25 0.25 {}
-T {MON 20/1 push} 850 -160 0 0 0.22 0.22 {}
-T {MOP 40/1 pull} 850 140 0 0 0.22 0.22 {}
-T {Lazo abierto: INN a GND} 640 270 0 0 0.3 0.3 {}
-T {Miller Rz+Cc} 300 100 0 0 0.25 0.25 {}
 N -950 -400 -950 -330 {lab=#net1}
 N -950 -270 -950 -250 {lab=GND}
 N -950 390 -950 420 {lab=GND}
 N -950 480 -950 540 {lab=#net2}
 N -150 130 -150 150 {lab=GND}
-N -150 -50 -150 70 {lab=INP}
 N -150 -50 -20 -50 {lab=INP}
 N -950 -400 -760 -400 {lab=#net1}
 N -760 -400 -560 -400 {lab=#net1}
@@ -162,21 +137,22 @@ N 400 -20 400 30 {lab=VZ}
 N 400 90 460 90 {lab=V2}
 N 460 -10 460 90 {lab=V2}
 N 460 -10 520 -10 {lab=V2}
-N 820 -150 840 -150 {lab=VOUT}
-N 840 -150 840 -120 {lab=VOUT}
-N 820 -120 840 -120 {lab=VOUT}
+N 820 -150 840 -150 {lab=OUT}
+N 840 -150 840 -120 {lab=OUT}
+N 820 -120 840 -120 {lab=OUT}
 N 820 -400 820 -180 {lab=#net1}
 N 780 -200 780 -150 {lab=V2T}
-N 820 150 840 150 {lab=VOUT}
-N 840 120 840 150 {lab=VOUT}
-N 820 120 840 120 {lab=VOUT}
+N 820 150 840 150 {lab=OUT}
+N 840 120 840 150 {lab=OUT}
+N 820 120 840 120 {lab=OUT}
 N 820 180 820 540 {lab=#net2}
-N 820 -120 820 0 {lab=VOUT}
-N 820 0 820 120 {lab=VOUT}
-N 820 0 950 0 {lab=VOUT}
+N 820 -120 820 0 {lab=OUT}
+N 820 0 820 120 {lab=OUT}
+N 820 0 950 0 {lab=OUT}
 N 300 250 950 250 {lab=GND}
 N 300 -50 300 250 {lab=GND}
 N 260 -50 300 -50 {lab=GND}
+N -150 -50 -150 70 {lab=INP}
 C {devices/vsource.sym} -950 -300 0 0 {name=VDD value=1.8}
 C {devices/gnd.sym} -950 -250 0 0 {name=lg1 lab=GND}
 C {devices/vsource.sym} -950 450 0 0 {name=VSS value=1.8}
@@ -424,7 +400,6 @@ sa=0 sb=0 sd=0
 model=pfet_g5v0d10v5
 spiceprefix=X
 }
-C {lab_pin.sym} -150 -50 0 0 {name=p27 sig_type=std_logic lab=INP}
 C {lab_pin.sym} 480 -150 0 0 {name=p29 sig_type=std_logic lab=V1}
 C {lab_pin.sym} 180 -110 0 0 {name=p30 sig_type=std_logic lab=D1}
 C {lab_pin.sym} 120 100 0 0 {name=p31 sig_type=std_logic lab=TAIL}
@@ -435,28 +410,27 @@ C {lab_pin.sym} 780 -200 0 0 {name=p35 sig_type=std_logic lab=V2T}
 C {lab_pin.sym} 460 -10 0 0 {name=p36 sig_type=std_logic lab=V2}
 C {lab_pin.sym} 780 150 0 0 {name=p37 sig_type=std_logic lab=V2B}
 C {lab_pin.sym} 400 0 0 0 {name=p38 sig_type=std_logic lab=VZ}
-C {lab_pin.sym} 950 0 0 0 {name=p39 sig_type=std_logic lab=VOUT}
 C {lab_pin.sym} 120 300 0 0 {name=p40 sig_type=std_logic lab=X5}
-C {code_shown.sym} -1690 -650 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -1690 -270 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
 * 1) Curva de transferencia en lazo abierto: se ve la saturacion
 dc vin -20m 20m 10u
-#plot v(vout) title 'VOUT vs VINP (INN = 0): zona lineal muy angosta'
-let aol_dc = deriv(v(vout))
+#plot v(out) title 'VOUT vs VINP (INN = 0): zona lineal muy angosta'
+let aol_dc = deriv(v(out))
 #plot aol_dc title 'Ganancia incremental dVout/dVin'
 * 2) Offset de entrada: VINP que deja VOUT = 0
-meas dc vos when v(vout)=0
+meas dc vos when v(out)=0
 set vosv = $&vos
 echo offset de entrada = $vosv V
 alter @vin[dc] = $vosv
 op
-print v(inp) v(inn) v(vout)
+print v(inp) v(inn) v(out)
 * 3) AC en ese punto
 ac dec 50 0.1 1G
-let aol_db = vdb(vout)
-let aol_ph = 180/pi*cph(v(vout))
+let aol_db = vdb(out)
+let aol_ph = 180/pi*cph(v(out))
 meas ac A0_dB find aol_db at=1
 meas ac fu when aol_db=0
 plot aol_db
@@ -465,8 +439,11 @@ plot aol_ph
 alter @vin[sin] = [ $vosv 1u 10k ]
 tran 10u 40m
 let vin_ac = v(inp) - mean(v(inp))
-let vout_ac = v(vout) - mean(v(vout))
+let vout_ac = v(out) - mean(v(out))
 plot vin_ac vout_ac
 .endc
 "}
 C {devices/gnd.sym} 950 250 0 0 {name=lg2 lab=GND}
+C {ipin.sym} -150 -50 0 0 {name=p1 lab=INP}
+C {ipin.sym} 300 -50 2 0 {name=p2 lab=INN}
+C {opin.sym} 950 0 0 0 {name=p3 lab=OUT}

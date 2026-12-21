@@ -231,20 +231,32 @@ spiceprefix=X
 C {lab_pin.sym} 950 0 1 0 {name=p24 sig_type=std_logic lab=VOUT}
 C {devices/res.sym} 950 60 0 0 {name=RL value=10k footprint=1206 device=resistor m=1}
 C {devices/gnd.sym} 950 110 0 0 {name=lg26 lab=GND}
-C {code_shown.sym} -790 -140 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -1400 -340 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
+* corriente de drenaje de MON y MOP (no hay amperimetro en el esquematico)
+save @m.xmon.msky130_fd_pr__nfet_g5v0d10v5[id] @m.xmop.msky130_fd_pr__pfet_g5v0d10v5[id]
+* ---- graficas para el reporte (EPS) en plots/opam_parte_push_pull/
+shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_push_pull
+cd /foss/designs/TS_OpAmp/plots/opam_parte_push_pull
+set hcopydevtype = postscript
+set hcopypscolor = 1
 * ---- 1) Corriente de reposo
 op
-print v(v2t) v(v2) v(v2b) v(vout) i(vmn)
+print v(v2t) v(v2) v(v2b) v(vout) @m.xmon.msky130_fd_pr__nfet_g5v0d10v5[id]
 show m : id gm gds vgs vds vdsat
 * ---- 2) Transferencia y excursion (RL = 10k)
 dc vin -1.5 1.5 1m
 let a3 = deriv(v(vout))
+let imon = abs(@m.xmon.msky130_fd_pr__nfet_g5v0d10v5[id])
+let imop = abs(@m.xmop.msky130_fd_pr__pfet_g5v0d10v5[id])
 plot v(vout) v(v2) title 'VOUT vs VIN'
+hardcopy vout_vs_vin.eps v(vout) v(v2) title 'Push-pull: VOUT y V2 vs VIN (RL = 10k)' xlabel 'VIN (V)' ylabel 'V'
 plot a3 title 'Ganancia incremental A3'
-plot i(vmn) title 'Corriente por MON (push)'
+hardcopy a3_dc.eps a3 title 'Ganancia incremental A3 = dVOUT/dVIN' xlabel 'VIN (V)' ylabel 'A3 (V/V)'
+plot imon imop title 'Corriente por MON (push) y MOP (pull)'
+hardcopy corrientes_mon_mop.eps imon imop title 'Corriente de MON (push) y MOP (pull)' xlabel 'VIN (V)' ylabel 'ID (A)'
 meas dc vomax max v(vout)
 meas dc vomin min v(vout)
 * ---- 3) Ganancia AC alrededor de 0 V
@@ -252,8 +264,10 @@ ac dec 50 1 1G
 let a3_db = vdb(vout)
 meas ac A3_dB find a3_db at=10
 plot a3_db title 'A3 (dB)'
+hardcopy a3_db.eps a3_db xlog title 'Ganancia A3' xlabel 'f (Hz)' ylabel 'A3 (dB)'
 * ---- 4) Senoide de 0.3 V: sin distorsion de cruce
 tran 0.2u 300u
 plot v(v2) v(vout) title 'Entrada y salida del push-pull'
+hardcopy tran_push_pull.eps v(v2) v(vout) title 'Entrada (V2) y salida del push-pull' xlabel 't (s)' ylabel 'V'
 .endc
 "}

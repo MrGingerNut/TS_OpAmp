@@ -273,15 +273,22 @@ C {devices/vsource.sym} 450 100 0 0 {name=VCM value="dc 0 ac 0"}
 C {devices/gnd.sym} 450 150 0 0 {name=lg27 lab=GND}
 C {devices/vsource.sym} 450 -170 0 0 {name=VID value="dc 0 ac 1"}
 C {lab_pin.sym} -60 -210 0 0 {name=p29 sig_type=std_logic lab=INP}
-C {code_shown.sym} -1770 -310 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -2000 -310 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
+* ---- graficas para el reporte (EPS) en plots/opam_parte_par_diferencial/
+shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_par_diferencial
+cd /foss/designs/TS_OpAmp/plots/opam_parte_par_diferencial
+set hcopydevtype = postscript
+set hcopypscolor = 1
 * ---- 1) Transferencia DC en lazo abierto
 dc vid -0.1 0.1 0.1m
 plot v(v1) v(d1) title 'V1 y D1 vs Vid (VCM = 0)'
+hardcopy v1_d1_vs_vid.eps v(v1) v(d1) title 'V1 y D1 vs Vid (VCM = 0)' xlabel 'Vid (V)' ylabel 'V'
 let ad_dc = deriv(v(v1))
 plot ad_dc title 'dV1/dVid'
+hardcopy ad_dc.eps ad_dc title 'Ganancia incremental dV1/dVid' xlabel 'Vid (V)' ylabel 'dV1/dVid (V/V)'
 * ---- 2) Se fija Vid para que V1 = 0.45 V (lo que pide M6 en el amp completo)
 meas dc vq when v(v1)=0.45
 alter @vid[dc] = $&vq
@@ -292,6 +299,7 @@ show m : id gm gds vds vdsat
 ac dec 50 1 1G
 let ad_db = vdb(v1)
 plot ad_db title 'Ad (dB)'
+hardcopy ad_db.eps ad_db xlog title 'Ganancia diferencial Ad' xlabel 'f (Hz)' ylabel 'Ad (dB)'
 meas ac Ad_dB find ad_db at=10
 * ---- 4) Ganancia en modo comun (ac en VCM)
 alter @vid[acmag] = 0
@@ -301,10 +309,12 @@ let acm_db = vdb(v1)
 meas ac Acm_dB find acm_db at=10
 let cmrr_db = ac1.ad_db - acm_db
 plot cmrr_db title 'CMRR (dB)'
+hardcopy cmrr_db.eps cmrr_db xlog title 'CMRR' xlabel 'f (Hz)' ylabel 'CMRR (dB)'
 meas ac CMRR_dB find cmrr_db at=10
 * ---- 5) Rango de entrada en modo comun
 alter @vcm[acmag] = 0
 dc vcm -1.8 1.8 5m
 plot v(tail) v(x5) v(v1) title 'ICMR: la cola debe seguir saturada'
+hardcopy icmr.eps v(tail) v(x5) v(v1) title 'ICMR: TAIL, X5 y V1 vs VCM' xlabel 'VCM (V)' ylabel 'V'
 .endc
 "}

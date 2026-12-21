@@ -32,8 +32,8 @@ N 750 230 750 250 {lab=#net2}
 N 750 250 1050 250 {lab=#net2}
 N 1050 60 1050 250 {lab=#net2}
 N 870 90 870 110 {lab=GND}
-N 870 -20 870 30 {lab=#net3}
-N 870 -20 970 -20 {lab=#net3}
+N 870 -20 870 30 {lab=IN2}
+N 870 -20 970 -20 {lab=IN2}
 N 1130 0 1310 0 {lab=VOUT2}
 N 1310 0 1310 30 {lab=VOUT2}
 N 1310 90 1310 150 {lab=#net4}
@@ -53,7 +53,7 @@ N 120 730 120 750 {lab=GND}
 N 380 580 560 580 {lab=VOUT3}
 N 560 580 560 610 {lab=VOUT3}
 N 190 600 220 600 {lab=#net7}
-N 120 660 120 670 {lab=#net8}
+N 120 660 120 670 {lab=IN3}
 N 190 560 220 560 {lab=GND}
 N 190 600 190 730 {lab=#net7}
 N 120 600 190 600 {lab=#net7}
@@ -71,7 +71,7 @@ N 870 730 870 750 {lab=GND}
 N 1130 580 1310 580 {lab=VOUT4}
 N 1310 580 1310 610 {lab=VOUT4}
 N 940 600 970 600 {lab=#net11}
-N 870 660 870 670 {lab=#net12}
+N 870 660 870 670 {lab=IN4}
 N 940 560 970 560 {lab=GND}
 N 940 600 940 730 {lab=#net11}
 N 870 600 940 600 {lab=#net11}
@@ -89,7 +89,7 @@ N 1620 150 1620 170 {lab=GND}
 N 1880 0 2060 0 {lab=VOUT5}
 N 2060 0 2060 30 {lab=VOUT5}
 N 1690 20 1720 20 {lab=#net15}
-N 1620 80 1620 90 {lab=#net16}
+N 1620 80 1620 90 {lab=IN5}
 N 1690 -20 1720 -20 {lab=GND}
 N 1690 20 1690 150 {lab=#net15}
 N 1620 20 1690 20 {lab=#net15}
@@ -111,9 +111,9 @@ N 1700 730 2060 730 {lab=#net19}
 N 1700 600 1700 730 {lab=#net19}
 N 1700 600 1720 600 {lab=#net19}
 N 2060 730 2060 760 {lab=#net19}
-N 1430 560 1450 560 {lab=#net20}
-N 1510 560 1720 560 {lab=#net21}
-N 1540 620 1540 630 {lab=#net22}
+N 1430 560 1450 560 {lab=IN6A}
+N 1510 560 1720 560 {lab=INP6}
+N 1540 620 1540 630 {lab=IN6B}
 C {devices/vsource.sym} 0 -150 0 0 {name=VDD value=1.8}
 C {devices/gnd.sym} 0 -100 0 0 {name=lg2 lab=GND}
 C {lab_pin.sym} 0 -200 0 0 {name=p3 sig_type=std_logic lab=VDD}
@@ -130,6 +130,11 @@ C {code_shown.sym} -700 -120 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
+* ---- graficas para el reporte (EPS) en plots/opam_como_bloque/
+shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_como_bloque
+cd /foss/designs/TS_OpAmp/plots/opam_como_bloque
+set hcopydevtype = postscript
+set hcopypscolor = 1
 op
 let p_total = -1.8*i(vdd) - 1.8*i(vss)
 print v(inp) v(inn) v(vout) p_total
@@ -142,11 +147,72 @@ meas ac ph_fu find aol_ph when aol_db=0
 let pm = 180 + ph_fu
 print pm
 plot aol_db
+hardcopy aol_db.eps aol_db xlog title 'Ganancia de lazo abierto' xlabel 'f (Hz)' ylabel 'Aol (dB)'
 plot aol_ph
+hardcopy aol_fase.eps aol_ph xlog title 'Fase de lazo abierto' xlabel 'f (Hz)' ylabel 'fase (grados)'
 tran 0.1u 300u
-plot v(inp) v(vout)
+* ---- 1) Entrada y salida vs tiempo
+plot v(inp) v(vout) title 'x1: seguidor'
+hardcopy tran_x1_seguidor.eps v(inp) v(vout) title 'x1: seguidor (entrada INP, salida VOUT)' xlabel 't (s)' ylabel 'V'
+plot v(in2) v(vout2) title 'x2: no inversor (1 + 10k/1k = 11)'
+hardcopy tran_x2_no_inversor.eps v(in2) v(vout2) title 'x2: no inversor, ganancia 11 (entrada IN2, salida VOUT2)' xlabel 't (s)' ylabel 'V'
+plot v(in3) v(vout3) title 'x3: inversor (-10k/1k = -10)'
+hardcopy tran_x3_inversor.eps v(in3) v(vout3) title 'x3: inversor, ganancia -10 (entrada IN3, salida VOUT3)' xlabel 't (s)' ylabel 'V'
+plot v(in4) v(vout4) title 'x4: integrador (R = 1k, C = 10n)'
+hardcopy tran_x4_integrador.eps v(in4) v(vout4) title 'x4: integrador R = 1k, C = 10n (entrada IN4, salida VOUT4)' xlabel 't (s)' ylabel 'V'
+plot v(in5) v(vout5) title 'x5: derivador (C = 10n, R = 1k)'
+hardcopy tran_x5_derivador.eps v(in5) v(vout5) title 'x5: derivador C = 10n, R = 1k (entrada IN5, salida VOUT5)' xlabel 't (s)' ylabel 'V'
+plot v(in6a) v(in6b) v(inp6) v(vout6) title 'x6: sumador no inversor'
+hardcopy tran_x6_sumador.eps v(in6a) v(in6b) v(inp6) v(vout6) title 'x6: sumador no inversor (IN6A, IN6B, INP6 y VOUT6)' xlabel 't (s)' ylabel 'V'
+* ---- 2) Salida vs entrada (transferencia / Lissajous)
+plot v(vout) vs v(inp) title 'x1: VOUT vs INP'
+hardcopy xy_x1_seguidor.eps v(vout) vs v(inp) title 'x1: seguidor, VOUT vs VIN' xlabel 'VIN (V)' ylabel 'VOUT (V)'
+plot v(vout2) vs v(in2) title 'x2: VOUT2 vs IN2'
+hardcopy xy_x2_no_inversor.eps v(vout2) vs v(in2) title 'x2: no inversor, VOUT vs VIN' xlabel 'VIN (V)' ylabel 'VOUT (V)'
+plot v(vout3) vs v(in3) title 'x3: VOUT3 vs IN3'
+hardcopy xy_x3_inversor.eps v(vout3) vs v(in3) title 'x3: inversor, VOUT vs VIN' xlabel 'VIN (V)' ylabel 'VOUT (V)'
+plot v(vout4) vs v(in4) title 'x4: VOUT4 vs IN4'
+hardcopy xy_x4_integrador.eps v(vout4) vs v(in4) title 'x4: integrador, VOUT vs VIN' xlabel 'VIN (V)' ylabel 'VOUT (V)'
+plot v(vout5) vs v(in5) title 'x5: VOUT5 vs IN5'
+hardcopy xy_x5_derivador.eps v(vout5) vs v(in5) title 'x5: derivador, VOUT vs VIN' xlabel 'VIN (V)' ylabel 'VOUT (V)'
+plot v(vout6) vs v(inp6) title 'x6: VOUT6 vs INP6'
+hardcopy xy_x6_sumador.eps v(vout6) vs v(inp6) title 'x6: sumador, VOUT vs INP6' xlabel 'INP6 (V)' ylabel 'VOUT (V)'
+* ---- 3) Ganancia medida (pico a pico) y nivel de DC de la salida, de 100u a 300u
+meas tran vi1 pp v(inp) from=100u to=300u
+meas tran vo1 pp v(vout) from=100u to=300u
+meas tran vi2 pp v(in2) from=100u to=300u
+meas tran vo2 pp v(vout2) from=100u to=300u
+meas tran vi3 pp v(in3) from=100u to=300u
+meas tran vo3 pp v(vout3) from=100u to=300u
+meas tran vi4 pp v(in4) from=100u to=300u
+meas tran vo4 pp v(vout4) from=100u to=300u
+meas tran vi5 pp v(in5) from=100u to=300u
+meas tran vo5 pp v(vout5) from=100u to=300u
+meas tran vi6 pp v(inp6) from=100u to=300u
+meas tran vo6 pp v(vout6) from=100u to=300u
+meas tran dc1 avg v(vout) from=100u to=300u
+meas tran dc2 avg v(vout2) from=100u to=300u
+meas tran dc3 avg v(vout3) from=100u to=300u
+meas tran dc4 avg v(vout4) from=100u to=300u
+meas tran dc5 avg v(vout5) from=100u to=300u
+meas tran dc6 avg v(vout6) from=100u to=300u
+let g1 = vo1/vi1
+let g2 = vo2/vi2
+let g3 = vo3/vi3
+let g4 = vo4/vi4
+let g5 = vo5/vi5
+let g6 = vo6/vi6
+print g1 g2 g3 g4 g5 g6
+print dc1 dc2 dc3 dc4 dc5 dc6
 .endc
 "}
+C {lab_pin.sym} 870 -20 0 0 {name=p40 sig_type=std_logic lab=IN2}
+C {lab_pin.sym} 120 670 0 0 {name=p41 sig_type=std_logic lab=IN3}
+C {lab_pin.sym} 870 670 0 0 {name=p42 sig_type=std_logic lab=IN4}
+C {lab_pin.sym} 1620 90 0 0 {name=p43 sig_type=std_logic lab=IN5}
+C {lab_pin.sym} 1430 560 0 0 {name=p44 sig_type=std_logic lab=IN6A}
+C {lab_pin.sym} 1540 630 0 0 {name=p45 sig_type=std_logic lab=IN6B}
+C {lab_pin.sym} 1720 560 0 0 {name=p46 sig_type=std_logic lab=INP6}
 C {opam3.sym} 300 0 0 0 {name=x1}
 C {devices/vsource.sym} 750 -150 0 0 {name=VDD1 value=1.8}
 C {devices/gnd.sym} 750 -100 0 0 {name=lg1 lab=GND}

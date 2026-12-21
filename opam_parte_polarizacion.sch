@@ -132,10 +132,15 @@ model=nfet_g5v0d10v5
 spiceprefix=X
 }
 C {lab_pin.sym} -360 320 0 0 {name=p14 sig_type=std_logic lab=VCN}
-C {code_shown.sym} -1650 130 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -2140 30 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
+* ---- graficas para el reporte (EPS) en plots/opam_parte_polarizacion/
+shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_polarizacion
+cd /foss/designs/TS_OpAmp/plots/opam_parte_polarizacion
+set hcopydevtype = postscript
+set hcopypscolor = 1
 op
 let iref = (v(vdd)-v(vbn))/120k
 print v(vbn) v(vbp) v(vcn) iref
@@ -144,11 +149,15 @@ show m : id vgs vds vdsat
 dc vdd 1.5 2.1 5m
 let iref = (v(vdd)-v(vbn))/120k
 plot iref title 'Iref vs VDD'
+hardcopy iref_vs_vdd.eps iref title 'Iref vs VDD' xlabel 'VDD (V)' ylabel 'Iref (A)'
 plot v(vbn) v(vbp) v(vcn) title 'Voltajes de polarizacion vs VDD'
+hardcopy vpol_vs_vdd.eps v(vbn) v(vbp) v(vcn) title 'Voltajes de polarizacion vs VDD' xlabel 'VDD (V)' ylabel 'V'
 * ---- sensibilidad a la temperatura
 dc temp -40 125 1
 let iref = (v(vdd)-v(vbn))/120k
 plot iref title 'Iref vs temperatura'
+hardcopy iref_vs_temp.eps iref title 'Iref vs temperatura' xlabel 'T (C)' ylabel 'Iref (A)'
 plot v(vbn) v(vbp) v(vcn) title 'Polarizacion vs temperatura'
+hardcopy vpol_vs_temp.eps v(vbn) v(vbp) v(vcn) title 'Polarizacion vs temperatura' xlabel 'T (C)' ylabel 'V'
 .endc
 "}

@@ -137,15 +137,22 @@ sa=0 sb=0 sd=0
 model=nfet_g5v0d10v5
 spiceprefix=X
 }
-C {code_shown.sym} -750 -240 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -1180 -400 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
+* ---- graficas para el reporte (EPS) en plots/opam_parte_fuente_comun/
+shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_fuente_comun
+cd /foss/designs/TS_OpAmp/plots/opam_parte_fuente_comun
+set hcopydevtype = postscript
+set hcopypscolor = 1
 * ---- 1) Transferencia DC
 dc vin1 0 1.2 0.5m
 plot v(v2t) v(v2) v(v2b) title 'Salidas vs V1'
+hardcopy salidas_vs_v1.eps v(v2t) v(v2) v(v2b) title 'V2T, V2 y V2B vs V1' xlabel 'V1 (V)' ylabel 'V'
 let a2_dc = deriv(v(v2))
 plot a2_dc title 'dV2/dV1'
+hardcopy a2_dc.eps a2_dc title 'Ganancia incremental dV2/dV1' xlabel 'V1 (V)' ylabel 'dV2/dV1 (V/V)'
 * ---- 2) Punto de operacion con V2 = 0
 meas dc vq when v(v2)=0
 alter @vin1[dc] = $&vq
@@ -155,8 +162,11 @@ show m : id gm gds vds vdsat
 * ---- 3) Ganancia AC
 ac dec 50 1 1G
 let a2_db = vdb(v2)
+let a2_ph = 180/pi*cph(v(v2))
 plot a2_db title 'A2 (dB)'
-plot 180/pi*cph(v(v2)) title 'Fase A2'
+hardcopy a2_db.eps a2_db xlog title 'Ganancia A2' xlabel 'f (Hz)' ylabel 'A2 (dB)'
+plot a2_ph title 'Fase A2'
+hardcopy a2_fase.eps a2_ph xlog title 'Fase de A2' xlabel 'f (Hz)' ylabel 'fase (grados)'
 meas ac A2_dB find a2_db at=10
 let a2m3 = a2_db[0]-3
 meas ac f3dB when a2_db=$&a2m3

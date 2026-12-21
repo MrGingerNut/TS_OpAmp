@@ -117,10 +117,15 @@ C {devices/vsource.sym} -250 -200 0 0 {name=VAM value=0}
 C {lab_pin.sym} -250 -100 0 0 {name=p14 sig_type=std_logic lab=VOUT}
 C {devices/vsource.sym} -70 -40 0 0 {name=VX value=0}
 C {devices/gnd.sym} -70 10 0 0 {name=lg16 lab=GND}
-C {code_shown.sym} -1610 -360 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -2150 -440 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
+* ---- graficas para el reporte (EPS) en plots/opam_parte_espejo_pmos/
+shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_espejo_pmos
+cd /foss/designs/TS_OpAmp/plots/opam_parte_espejo_pmos
+set hcopydevtype = postscript
+set hcopypscolor = 1
 op
 let iref = (v(vdd)-v(vbn))/120k
 print iref i(vam) v(vbp)
@@ -130,8 +135,11 @@ let iref = (v(vdd)-v(vbn))/120k
 let ratio = iout/iref
 let rout = -1/deriv(iout)
 plot iout title 'Iout vs VOUT (fuente PMOS)'
+hardcopy iout_vs_vout.eps iout title 'Espejo PMOS: Iout vs VOUT' xlabel 'VOUT (V)' ylabel 'Iout (A)'
 plot ratio title 'Iout/Iref (ideal = 1)'
+hardcopy ratio_iout_iref.eps ratio title 'Espejo PMOS: Iout/Iref (ideal = 1)' xlabel 'VOUT (V)' ylabel 'Iout/Iref'
 plot rout ylog title 'Rout = -dV/dI'
+hardcopy rout.eps rout ylog title 'Espejo PMOS: Rout = -dV/dI' xlabel 'VOUT (V)' ylabel 'Rout (ohm)'
 meas dc iout0 find iout at=0
 meas dc rout0 find rout at=0
 .endc

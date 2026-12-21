@@ -211,10 +211,15 @@ C {devices/vsource.sym} 80 100 0 0 {name=VAM2 value=0}
 C {lab_pin.sym} 260 0 0 0 {name=p21 sig_type=std_logic lab=VOUT}
 C {devices/vsource.sym} 260 60 0 0 {name=VX value=0}
 C {devices/gnd.sym} 260 110 0 0 {name=lg23 lab=GND}
-C {code_shown.sym} -1730 150 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -2270 100 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
+* ---- graficas para el reporte (EPS) en plots/opam_parte_cascodo/
+shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_cascodo
+cd /foss/designs/TS_OpAmp/plots/opam_parte_cascodo
+set hcopydevtype = postscript
+set hcopypscolor = 1
 op
 print v(vcn) v(x5) i(vam1) i(vam2)
 dc vx -1.8 1.8 2m
@@ -223,8 +228,11 @@ let isim = i(vam2)
 let rcas = 1/deriv(icas)
 let rsim = 1/deriv(isim)
 plot icas isim title 'Iout vs VOUT: cascodo vs simple'
+hardcopy iout_cascodo_vs_simple.eps icas isim title 'Iout vs VOUT: cascodo vs simple' xlabel 'VOUT (V)' ylabel 'Iout (A)'
 plot rcas rsim ylog title 'Rout: cascodo vs simple'
+hardcopy rout_cascodo_vs_simple.eps rcas rsim ylog title 'Rout: cascodo vs simple' xlabel 'VOUT (V)' ylabel 'Rout (ohm)'
 plot v(x5) title 'Nodo intermedio X5 (M5 debe tener VDS > VDSsat)'
+hardcopy nodo_x5.eps v(x5) title 'Nodo intermedio X5' xlabel 'VOUT (V)' ylabel 'V(X5) (V)'
 meas dc rcas0 find rcas at=-0.9
 meas dc rsim0 find rsim at=-0.9
 let ganancia_rout = rcas0/rsim0

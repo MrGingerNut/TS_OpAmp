@@ -1,0 +1,45 @@
+REPORTE DE SIMULACION: etapa 1 - par diferencial con cola cascodo
+Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V
+
+---- 1) Punto de operacion con V1 = 0.45 V ----
+Vid aplicado (offset sistematico) = 0.00476806 V
+V1 = 0.450016 V
+D1 = 1.48163 V
+TAIL = -0.914593 V
+X5 = -1.30438 V
+Corriente de cola = 4.14483E-05 A
+ID de M1 = 2.12363E-05 A
+ID de M2 = 2.02112E-05 A
+gm1 = 0.000251203 S
+Gm efectiva = gm1*gm2/(gm1+gm2) = 0.000123717 S (cerca de gm1/2)
+Rout1 = 1/(gds3+gds1/2) = 2.0442E+06 ohm
+Ad calculada = Gm*Rout1 = 48.059 dB
+M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si)
+m1 | 2.12363E-05 | 0.000251203 | 2.00137E-07 | 0.919361 | 1.36461 | 0.798225 | 0.120024 | 1
+m2 | 2.02112E-05 | 0.000243775 | 1.19132E-07 | 0.914593 | 2.39623 | 0.798225 | 0.117227 | 1
+m5c | 4.14483E-05 | 0.000367862 | 4.08529E-06 | 0.986652 | 0.389782 | 0.798226 | 0.161375 | 1
+m5 | 4.14483E-05 | 0.000271415 | 2.91133E-06 | 1.07399 | 0.495624 | 0.800739 | 0.238693 | 1
+mb1 | 2.10501E-05 | 0.000138541 | 2.5855E-07 | 1.07399 | 1.07399 | 0.800529 | 0.238796 | 1
+mb2 | 2.12367E-05 | 0.000139768 | 1.09418E-07 | 1.07399 | 2.24805 | 0.800529 | 0.238796 | 1
+mb5 | 2.15012E-05 | 5.85885E-05 | 4.84783E-07 | 1.48227 | 1.48227 | 0.804299 | 0.484582 | 1
+m3 | 2.12363E-05 | 0.000119986 | 3.89121E-07 | 1.35195 | 1.34998 | 1.01073 | 0.299235 | 1
+m4 | 2.02121E-05 | 0.000109098 | 8.17492E-06 | 1.35195 | 0.318366 | 1.01073 | 0.299235 | 1
+mb3 | 2.1237E-05 | 0.00011999 | 3.88767E-07 | 1.35195 | 1.35195 | 1.01073 | 0.299235 | 1
+mb4 | 2.15012E-05 | 0.000121247 | 3.19469E-07 | 1.35195 | 2.11772 | 1.01073 | 0.299235 | 1
+
+---- 2) Ganancia diferencial ----
+Ad (10 Hz) = 48.0319 dB
+Ad (10 Hz) = 252.113 V/V
+Rout1 simulada = Ad/Gm = 2.03782E+06 ohm
+Ancho de banda a -3 dB (sin carga) = 1.57526E+06 Hz
+
+---- 3) Modo comun ----
+Acm (10 Hz) = -28.1866 dB
+CMRR (10 Hz) = 76.2185 dB
+
+---- 4) Rango de entrada en modo comun ----
+Corriente de cola en VCM = 0 = 4.14483E-05 A
+VCM minimo (la cola cae 5 %) = -0.572469 V
+V1 con VCM = -0.3 V = 0.544938 V
+V1 con VCM = +0.3 V = 0.472764 V
+VDS de M1 con VCM = 1.8 V = 0.221028 V (saturado si es mayor que su VDSsat)

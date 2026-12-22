@@ -411,41 +411,163 @@ C {lab_pin.sym} 460 -10 0 0 {name=p36 sig_type=std_logic lab=V2}
 C {lab_pin.sym} 780 150 0 0 {name=p37 sig_type=std_logic lab=V2B}
 C {lab_pin.sym} 400 0 0 0 {name=p38 sig_type=std_logic lab=VZ}
 C {lab_pin.sym} 120 300 0 0 {name=p40 sig_type=std_logic lab=X5}
-C {code_shown.sym} -1690 -270 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -2330 -1150 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+* INN: el pin INN comparte red con el simbolo GND; esta fuente de 0 V la fija a tierra
+* sin importar cual de los dos nombres elija xschem para la red
+VINN0 INN 0 0
 .control
 save all
-* ---- graficas para el reporte (EPS) en plots/opam_parte_push_pull/
-shell mkdir -p /foss/designs/TS_OpAmp/plots/opam
-cd /foss/designs/TS_OpAmp/plots/opam
+* ---- graficas para el reporte (EPS) en plots/opam3/
+shell mkdir -p /foss/designs/TS_OpAmp/plots/opam3
+cd /foss/designs/TS_OpAmp/plots/opam3
 set hcopydevtype = postscript
 set hcopypscolor = 1
-* 1) Curva de transferencia en lazo abierto: se ve la saturacion
+* ---- reporte de resultados en plots/opam3/opam3_log.txt
+echo REPORTE DE SIMULACION: op amp de 3 etapas en lazo abierto (INN = 0 y sin carga) > opam3_log.txt
+echo Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V >> opam3_log.txt
+* ---- 1) Curva de transferencia en lazo abierto (INN = 0): se ve la saturacion
 dc vin -20m 20m 10u
 plot v(vout) title 'VOUT vs VINP (INN = 0): zona lineal muy angosta'
+hardcopy vout_vs_vinp.eps v(vout) title 'Transferencia en lazo abierto (INN = 0)' xlabel 'VINP (V)' ylabel 'VOUT (V)'
 let aol_dc = deriv(v(vout))
 plot aol_dc title 'Ganancia incremental dVout/dVin'
-* 2) Offset de entrada: VINP que deja VOUT = 0
+hardcopy aol_dc.eps aol_dc title 'Ganancia incremental dVOUT/dVINP' xlabel 'VINP (V)' ylabel 'dVOUT/dVINP (V/V)'
+meas dc vomax max v(vout)
+meas dc vomin min v(vout)
+* ---- 2) Offset de entrada: VINP que deja VOUT = 0
 meas dc vos when v(vout)=0
 set vosv = $&vos
+set vomaxs = $&vomax
+set vomins = $&vomin
 echo offset de entrada = $vosv V
 alter @vin[dc] = $vosv
 op
 print v(inp) v(inn) v(vout)
-* 3) AC en ese punto
+let ptot = -1.8*i(vdd) - 1.8*i(vss)
+let iddq = -i(vdd)
+let iq3 = @m.xmon.msky130_fd_pr__nfet_g5v0d10v5[id]
+let vv1 = v(v1)
+let vd1 = v(d1)
+let vtail = v(tail)
+let vx5 = v(x5)
+let vv2t = v(v2t)
+let vv2 = v(v2)
+let vv2b = v(v2b)
+let vvo = v(vout)
+let vbn0 = v(vbn)
+let vbp0 = v(vbp)
+let vcn0 = v(vcn)
+let gm1v = @m.xm1.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let gm6v = @m.xm6.msky130_fd_pr__pfet_g5v0d10v5[gm]
+let gm2v = @m.xm2.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let gmef = gm1v*gm2v/(gm1v+gm2v)
+let r1 = 1/(@m.xm3.msky130_fd_pr__pfet_g5v0d10v5[gds]+@m.xm1.msky130_fd_pr__nfet_g5v0d10v5[gds]/2)
+let r2 = 1/(@m.xm6.msky130_fd_pr__pfet_g5v0d10v5[gds]+@m.xm7.msky130_fd_pr__nfet_g5v0d10v5[gds])
+let gmo = @m.xmon.msky130_fd_pr__nfet_g5v0d10v5[gm] + @m.xmop.msky130_fd_pr__pfet_g5v0d10v5[gm]
+let r3 = 1/(gmo+@m.xmon.msky130_fd_pr__nfet_g5v0d10v5[gds]+@m.xmop.msky130_fd_pr__pfet_g5v0d10v5[gds])
+let a1c = 20*log10(gmef*r1)
+let a2c = 20*log10(gm6v*r2)
+let a3c = 20*log10(gmo*r3)
+let atc = a1c + a2c + a3c
+echo  >> opam3_log.txt
+echo ---- 1) Transferencia DC ---- >> opam3_log.txt
+echo Offset de entrada (VINP que da VOUT = 0) = $vosv V >> opam3_log.txt
+echo VOUT maximo = $vomaxs V >> opam3_log.txt
+echo VOUT minimo = $vomins V >> opam3_log.txt
+echo  >> opam3_log.txt
+echo ---- 2) Punto de operacion con VOUT = 0 ---- >> opam3_log.txt
+echo VBN = $&vbn0 V >> opam3_log.txt
+echo VBP = $&vbp0 V >> opam3_log.txt
+echo VCN = $&vcn0 V >> opam3_log.txt
+echo V1 = $&vv1 V >> opam3_log.txt
+echo D1 = $&vd1 V >> opam3_log.txt
+echo TAIL = $&vtail V >> opam3_log.txt
+echo X5 = $&vx5 V >> opam3_log.txt
+echo V2T = $&vv2t V >> opam3_log.txt
+echo V2 = $&vv2 V >> opam3_log.txt
+echo V2B = $&vv2b V >> opam3_log.txt
+echo VOUT = $&vvo V >> opam3_log.txt
+echo Corriente de VDD = $&iddq A >> opam3_log.txt
+echo Corriente de reposo de la salida (MON) = $&iq3 A >> opam3_log.txt
+echo Potencia total = $&ptot W (especificacion: menor que 1 mW) >> opam3_log.txt
+echo  >> opam3_log.txt
+echo ---- 3) Ganancia por etapa calculada con gm y gds ---- >> opam3_log.txt
+echo Rout1 = $&r1 ohm >> opam3_log.txt
+echo Rout2 = $&r2 ohm >> opam3_log.txt
+echo Rout3 = $&r3 ohm >> opam3_log.txt
+echo Gm del par = gm1*gm2/(gm1+gm2) = $&gmef S >> opam3_log.txt
+echo A1 = Gm*Rout1 = $&a1c dB >> opam3_log.txt
+echo A2 = gm6*Rout2 = $&a2c dB >> opam3_log.txt
+echo A3 = $&a3c dB >> opam3_log.txt
+echo A1 + A2 + A3 = $&atc dB >> opam3_log.txt
+echo M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si) >> opam3_log.txt
+foreach t m1 m2 m5c m5 md1 m7 mon mb1 mb2 mb5
+let q0 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam3_log.txt
+end
+foreach t m3 m4 m6 md2 mop mb3 mb4
+let q0 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam3_log.txt
+end
+* ---- 3) AC en ese punto
 ac dec 50 0.1 1G
 let aol_db = vdb(vout)
 let aol_ph = 180/pi*cph(v(vout))
-meas ac A0_dB find aol_db at=1
+meas ac a0 find aol_db at=1
+meas ac a100 find aol_db at=100
+let a0m3 = a0 - 3
+meas ac f3db when aol_db=$&a0m3
 meas ac fu when aol_db=0
+meas ac ph_fu find aol_ph when aol_db=0
+let pm = 180 + ph_fu
+print pm
+set a100s = $&a100
+echo  >> opam3_log.txt
+echo ---- 4) Respuesta en frecuencia (sin carga) ---- >> opam3_log.txt
+echo A0 (1 Hz) = $&a0 dB (especificacion: mayor que 50 dB) >> opam3_log.txt
+echo Polo dominante (-3 dB) = $&f3db Hz >> opam3_log.txt
+echo Frecuencia de ganancia unitaria = $&fu Hz >> opam3_log.txt
+echo Margen de fase = $&pm grados (especificacion: mayor que 60) >> opam3_log.txt
 plot aol_db
+hardcopy aol_db.eps aol_db xlog title 'Ganancia de lazo abierto (sin carga)' xlabel 'f (Hz)' ylabel 'Aol (dB)'
 plot aol_ph
-* 4) Transitorio: senoide de 10 uV a 100 Hz montada sobre el offset
-alter @vin[sin] = [ $vosv 1u 10k ]
+hardcopy aol_fase.eps aol_ph xlog title 'Fase de lazo abierto (sin carga)' xlabel 'f (Hz)' ylabel 'fase (grados)'
+* ---- 4) Transitorio: senoide de 10 uV a 100 Hz montada sobre el offset
+alter @vin[sin] = [ $vosv 10u 100 ]
 tran 10u 40m
 let vin_ac = v(inp) - mean(v(inp))
 let vout_ac = v(vout) - mean(v(vout))
-plot vin_ac vout_ac
+plot vin_ac title 'Entrada (sin el offset)'
+hardcopy tran_entrada.eps vin_ac title 'Entrada: 10 uV a 100 Hz (sin el offset)' xlabel 't (s)' ylabel 'V'
+plot vout_ac title 'Salida (sin su nivel de DC)'
+hardcopy tran_salida.eps vout_ac title 'Salida en lazo abierto (sin su nivel de DC)' xlabel 't (s)' ylabel 'V'
+* ganancia a 100 Hz medida en el tiempo (comparar con a100 de AC), ultimos 2 periodos
+meas tran vin_pp pp v(inp) from=20m to=40m
+meas tran vout_pp pp v(vout) from=20m to=40m
+let a100_tran = vout_pp/vin_pp
+let a100_tran_db = db(a100_tran)
+print a100_tran a100_tran_db
+echo  >> opam3_log.txt
+echo ---- 5) Transitorio (10 uV a 100 Hz sobre el offset) ---- >> opam3_log.txt
+echo Entrada pico a pico = $&vin_pp V >> opam3_log.txt
+echo Salida pico a pico = $&vout_pp V >> opam3_log.txt
+echo Ganancia medida en el tiempo = $&a100_tran_db dB >> opam3_log.txt
+echo Ganancia AC a 100 Hz = $a100s dB >> opam3_log.txt
 .endc
 "}
 C {devices/gnd.sym} 950 250 0 0 {name=lg2 lab=GND}

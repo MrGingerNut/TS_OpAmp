@@ -1,0 +1,26 @@
+REPORTE DE SIMULACION: fuente de cola cascodo (M5C + M5) contra espejo simple (MS)
+Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V
+
+---- 1) Punto de operacion (VOUT = 0 V) ----
+VCN = -0.317723 V
+V(X5) = -1.30182 V
+Iout cascodo = 4.14557E-05 A
+Iout simple = 4.23566E-05 A
+M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si)
+m5c | 4.14571E-05 | 0.000373759 | 3.96629E-07 | 0.984097 | 1.30182 | 0.798226 | 0.159761 | 1
+m5 | 4.14557E-05 | 0.000271494 | 2.8638E-06 | 1.07399 | 0.49818 | 0.800739 | 0.238693 | 1
+ms | 4.23566E-05 | 0.000278992 | 2.72095E-07 | 1.07399 | 1.8 | 0.800739 | 0.238693 | 1
+mb1 | 2.10501E-05 | 0.000138541 | 2.5855E-07 | 1.07399 | 1.07399 | 0.800529 | 0.238796 | 1
+mb2 | 2.12367E-05 | 0.000139768 | 1.09418E-07 | 1.07399 | 2.24805 | 0.800529 | 0.238796 | 1
+mb5 | 2.15012E-05 | 5.85885E-05 | 4.84783E-07 | 1.48227 | 1.48227 | 0.804299 | 0.484582 | 1
+mb3 | 2.1237E-05 | 0.00011999 | 3.88767E-07 | 1.35195 | 1.35195 | 1.01073 | 0.299235 | 1
+mb4 | 2.15012E-05 | 0.000121247 | 3.19469E-07 | 1.35195 | 2.11772 | 1.01073 | 0.299235 | 1
+
+---- 2) Barrido de VOUT (valores en VOUT = -0.9 V que es el voltaje de TAIL) ----
+Iout cascodo = 4.14488E-05 A
+Iout simple = 4.1989E-05 A
+Rout cascodo = 3.51976E+07 ohm
+Rout simple = 1.45213E+06 ohm
+Mejora Rout cascodo/simple = 24.2386
+VOUT minimo cascodo (Iout cae 5 %) = -1.48188 V
+VOUT minimo simple (Iout cae 5 %) = -1.48239 V

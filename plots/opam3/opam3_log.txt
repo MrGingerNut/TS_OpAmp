@@ -1,0 +1,63 @@
+REPORTE DE SIMULACION: op amp de 3 etapas en lazo abierto (INN = 0 y sin carga)
+Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V
+
+---- 1) Transferencia DC ----
+Offset de entrada (VINP que da VOUT = 0) = 0.00476804 V
+VOUT maximo = 0.698165 V
+VOUT minimo = -1.33319 V
+
+---- 2) Punto de operacion con VOUT = 0 ----
+VBN = -0.726014 V
+VBP = 0.448054 V
+VCN = -0.317723 V
+V1 = 0.450021 V
+D1 = 1.48163 V
+TAIL = -0.914593 V
+X5 = -1.30438 V
+V2T = 1.04949 V
+V2 = -0.00905735 V
+V2B = -1.30873 V
+VOUT = -0.00597382 V
+Corriente de VDD = 0.000233646 A
+Corriente de reposo de la salida (MON) = 8.69741E-05 A
+Potencia total = 0.000841126 W (especificacion: menor que 1 mW)
+
+---- 3) Ganancia por etapa calculada con gm y gds ----
+Rout1 = 2.0442E+06 ohm
+Rout2 = 236432 ohm
+Rout3 = 845.337 ohm
+Gm del par = gm1*gm2/(gm1+gm2) = 0.000123717 S
+A1 = Gm*Rout1 = 48.059 dB
+A2 = gm6*Rout2 = 34.9198 dB
+A3 = -0.0478103 dB
+A1 + A2 + A3 = 82.931 dB
+M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si)
+m1 | 2.12363E-05 | 0.000251203 | 2.00136E-07 | 0.919361 | 1.36461 | 0.798225 | 0.120024 | 1
+m2 | 2.02112E-05 | 0.000243775 | 1.19132E-07 | 0.914593 | 2.39623 | 0.798225 | 0.117227 | 1
+m5c | 4.14483E-05 | 0.000367862 | 4.08529E-06 | 0.986652 | 0.389782 | 0.798226 | 0.161375 | 1
+m5 | 4.14483E-05 | 0.000271415 | 2.91133E-06 | 1.07399 | 0.495624 | 0.800739 | 0.238693 | 1
+md1 | 4.14355E-05 | 0.000288082 | 2.41622E-06 | 1.05855 | 1.05855 | 0.81254 | 0.19889 | 1
+m7 | 4.14355E-05 | 0.000271275 | 2.99526E-06 | 1.07399 | 0.49127 | 0.800739 | 0.238693 | 1
+mon | 8.69741E-05 | 0.000618585 | 1.72101E-06 | 1.05547 | 1.80597 | 0.817038 | 0.216922 | 1
+mb1 | 2.10501E-05 | 0.000138541 | 2.5855E-07 | 1.07399 | 1.07399 | 0.800529 | 0.238796 | 1
+mb2 | 2.12367E-05 | 0.000139768 | 1.09418E-07 | 1.07399 | 2.24805 | 0.800529 | 0.238796 | 1
+mb5 | 2.15012E-05 | 5.85885E-05 | 4.84783E-07 | 1.48227 | 1.48227 | 0.804299 | 0.484582 | 1
+m3 | 2.12363E-05 | 0.000119986 | 3.89122E-07 | 1.35195 | 1.34998 | 1.01073 | 0.299235 | 1
+m4 | 2.02121E-05 | 0.000109098 | 8.17488E-06 | 1.35195 | 0.318366 | 1.01073 | 0.299235 | 1
+m6 | 4.14355E-05 | 0.000235658 | 1.23429E-06 | 1.34998 | 0.750507 | 1.01073 | 0.29764 | 1
+md2 | 4.14355E-05 | 0.000268466 | 3.10406E-06 | 1.29967 | 1.29967 | 1.00108 | 0.25793 | 1
+mop | 8.69741E-05 | 0.000557882 | 4.77256E-06 | 1.30275 | 1.79402 | 1.00162 | 0.259869 | 1
+mb3 | 2.1237E-05 | 0.00011999 | 3.88767E-07 | 1.35195 | 1.35195 | 1.01073 | 0.299235 | 1
+mb4 | 2.15012E-05 | 0.000121247 | 3.19469E-07 | 1.35195 | 2.11772 | 1.01073 | 0.299235 | 1
+
+---- 4) Respuesta en frecuencia (sin carga) ----
+A0 (1 Hz) = 82.9469 dB (especificacion: mayor que 50 dB)
+Polo dominante (-3 dB) = 446.931 Hz
+Frecuencia de ganancia unitaria = 6.73936E+06 Hz
+Margen de fase = 87.1068 grados (especificacion: mayor que 60)
+
+---- 5) Transitorio (10 uV a 100 Hz sobre el offset) ----
+Entrada pico a pico = 2E-05 V
+Salida pico a pico = 0.270476 V
+Ganancia medida en el tiempo = 82.622 dB
+Ganancia AC a 100 Hz = 82.7357 dB

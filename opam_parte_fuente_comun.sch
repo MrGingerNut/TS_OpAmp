@@ -137,7 +137,7 @@ sa=0 sb=0 sd=0
 model=nfet_g5v0d10v5
 spiceprefix=X
 }
-C {code_shown.sym} -1180 -400 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -1490 -840 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
@@ -146,6 +146,9 @@ shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_fuente_comun
 cd /foss/designs/TS_OpAmp/plots/opam_parte_fuente_comun
 set hcopydevtype = postscript
 set hcopypscolor = 1
+* ---- reporte de resultados en plots/opam_parte_fuente_comun/opam_parte_fuente_comun_log.txt
+echo REPORTE DE SIMULACION: etapa 2 - fuente comun con carga activa > opam_parte_fuente_comun_log.txt
+echo Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V >> opam_parte_fuente_comun_log.txt
 * ---- 1) Transferencia DC
 dc vin1 0 1.2 0.5m
 plot v(v2t) v(v2) v(v2b) title 'Salidas vs V1'
@@ -153,12 +156,62 @@ hardcopy salidas_vs_v1.eps v(v2t) v(v2) v(v2b) title 'V2T, V2 y V2B vs V1' xlabe
 let a2_dc = deriv(v(v2))
 plot a2_dc title 'dV2/dV1'
 hardcopy a2_dc.eps a2_dc title 'Ganancia incremental dV2/dV1' xlabel 'V1 (V)' ylabel 'dV2/dV1 (V/V)'
+meas dc v2max max v(v2)
+meas dc v2min min v(v2)
+set v2maxs = $&v2max
+set v2mins = $&v2min
 * ---- 2) Punto de operacion con V2 = 0
 meas dc vq when v(v2)=0
+set vqs = $&vq
 alter @vin1[dc] = $&vq
 op
 print v(v1) v(v2t) v(v2) v(v2b)
 show m : id gm gds vds vdsat
+let gm6v = @m.xm6.msky130_fd_pr__pfet_g5v0d10v5[gm]
+let gds6v = @m.xm6.msky130_fd_pr__pfet_g5v0d10v5[gds]
+let gds7v = @m.xm7.msky130_fd_pr__nfet_g5v0d10v5[gds]
+let id6 = @m.xm6.msky130_fd_pr__pfet_g5v0d10v5[id]
+let id7 = @m.xm7.msky130_fd_pr__nfet_g5v0d10v5[id]
+let ro2 = 1/(gds6v+gds7v)
+let a2t = 20*log10(gm6v*ro2)
+set gm6s = $&gm6v
+let vv2t = v(v2t)
+let vv2 = v(v2)
+let vv2b = v(v2b)
+echo  >> opam_parte_fuente_comun_log.txt
+echo ---- 1) Punto de operacion con V2 = 0 V ---- >> opam_parte_fuente_comun_log.txt
+echo V1 necesario para V2 = 0 = $vqs V >> opam_parte_fuente_comun_log.txt
+echo V2T = $&vv2t V >> opam_parte_fuente_comun_log.txt
+echo V2 = $&vv2 V >> opam_parte_fuente_comun_log.txt
+echo V2B = $&vv2b V >> opam_parte_fuente_comun_log.txt
+echo ID de M6 = $&id6 A >> opam_parte_fuente_comun_log.txt
+echo ID de M7 = $&id7 A >> opam_parte_fuente_comun_log.txt
+echo gm6 = $&gm6v S >> opam_parte_fuente_comun_log.txt
+echo Rout2 = 1/(gds6+gds7) = $&ro2 ohm >> opam_parte_fuente_comun_log.txt
+echo A2 calculada = gm6*Rout2 = $&a2t dB >> opam_parte_fuente_comun_log.txt
+echo M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si) >> opam_parte_fuente_comun_log.txt
+foreach t mb1 md1 m7
+let q0 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam_parte_fuente_comun_log.txt
+end
+foreach t m6 md2
+let q0 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam_parte_fuente_comun_log.txt
+end
 * ---- 3) Ganancia AC
 ac dec 50 1 1G
 let a2_db = vdb(v2)
@@ -167,8 +220,18 @@ plot a2_db title 'A2 (dB)'
 hardcopy a2_db.eps a2_db xlog title 'Ganancia A2' xlabel 'f (Hz)' ylabel 'A2 (dB)'
 plot a2_ph title 'Fase A2'
 hardcopy a2_fase.eps a2_ph xlog title 'Fase de A2' xlabel 'f (Hz)' ylabel 'fase (grados)'
-meas ac A2_dB find a2_db at=10
-let a2m3 = a2_db[0]-3
-meas ac f3dB when a2_db=$&a2m3
+meas ac a20 find a2_db at=10
+let a2m3 = a20 - 3
+meas ac f3db when a2_db=$&a2m3
+let a2v = 10^(a20/20)
+let rout2s = a2v/$gm6s
+echo  >> opam_parte_fuente_comun_log.txt
+echo ---- 2) Ganancia ---- >> opam_parte_fuente_comun_log.txt
+echo A2 (10 Hz) = $&a20 dB >> opam_parte_fuente_comun_log.txt
+echo A2 (10 Hz) = $&a2v V/V (inversora) >> opam_parte_fuente_comun_log.txt
+echo Rout2 simulada = A2/gm6 = $&rout2s ohm >> opam_parte_fuente_comun_log.txt
+echo Ancho de banda a -3 dB (sin carga) = $&f3db Hz >> opam_parte_fuente_comun_log.txt
+echo V2 maximo en el barrido DC = $v2maxs V >> opam_parte_fuente_comun_log.txt
+echo V2 minimo en el barrido DC = $v2mins V >> opam_parte_fuente_comun_log.txt
 .endc
 "}

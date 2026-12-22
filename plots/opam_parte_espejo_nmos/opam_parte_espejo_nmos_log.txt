@@ -1,0 +1,17 @@
+REPORTE DE SIMULACION: espejo de corriente NMOS 20/4 : 40/4
+Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V
+
+---- 1) Punto de operacion (VOUT = 0 V) ----
+Iref = 2.10501E-05 A
+VBN = -0.726014 V
+Iout = 4.23566E-05 A
+M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si)
+mb1 | 2.10501E-05 | 0.000138541 | 2.5855E-07 | 1.07399 | 1.07399 | 0.800529 | 0.238796 | 1
+mc | 4.23566E-05 | 0.000278992 | 2.72095E-07 | 1.07399 | 1.8 | 0.800739 | 0.238693 | 1
+
+---- 2) Barrido de VOUT (-1.8 a 1.8 V) ----
+Iout en VOUT = 0 = 4.23566E-05 A
+Iout/Iref en VOUT = 0 = 2.01218 (ideal = 2)
+Error de copia = 0.609 %
+Rout en VOUT = 0 = 3.67368E+06 ohm
+VOUT minimo como fuente de corriente (Iout cae 5 %) = -1.48239 V

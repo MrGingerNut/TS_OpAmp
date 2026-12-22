@@ -1,0 +1,27 @@
+REPORTE DE SIMULACION: red de polarizacion
+Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V
+
+---- 1) Punto de operacion ----
+Iref = 2.10501E-05 A
+VBN = -0.726014 V
+VBP = 0.448054 V
+VCN = -0.317723 V
+Potencia de la red de polarizacion = 0.000229638 W
+M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si)
+mb1 | 2.10501E-05 | 0.000138541 | 2.5855E-07 | 1.07399 | 1.07399 | 0.800529 | 0.238796 | 1
+mb2 | 2.12367E-05 | 0.000139768 | 1.09418E-07 | 1.07399 | 2.24805 | 0.800529 | 0.238796 | 1
+mb5 | 2.15012E-05 | 5.85885E-05 | 4.84784E-07 | 1.48227 | 1.48227 | 0.804299 | 0.484582 | 1
+mb3 | 2.1237E-05 | 0.00011999 | 3.88767E-07 | 1.35195 | 1.35195 | 1.01073 | 0.299235 | 1
+mb4 | 2.15012E-05 | 0.000121247 | 3.19469E-07 | 1.35195 | 2.11772 | 1.01073 | 0.299235 | 1
+
+---- 2) Sensibilidad a VDD ----
+Iref con VDD = 1.7 V = 2.02644E-05 A
+Iref con VDD = 1.8 V = 2.10501E-05 A
+Iref con VDD = 1.9 V = 2.18367E-05 A
+Sensibilidad S = (dI/I)/(dVDD/VDD) = 0.672217
+
+---- 3) Temperatura ----
+Iref a -40 C = 2.07516E-05 A
+Iref a 27 C = 2.10501E-05 A
+Iref a 125 C = 2.15012E-05 A
+Coeficiente de temperatura promedio de Iref = 215.811 ppm/C

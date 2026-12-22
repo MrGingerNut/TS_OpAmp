@@ -132,7 +132,7 @@ model=nfet_g5v0d10v5
 spiceprefix=X
 }
 C {lab_pin.sym} -360 320 0 0 {name=p14 sig_type=std_logic lab=VCN}
-C {code_shown.sym} -2140 30 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -2190 -400 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
@@ -141,10 +141,47 @@ shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_polarizacion
 cd /foss/designs/TS_OpAmp/plots/opam_parte_polarizacion
 set hcopydevtype = postscript
 set hcopypscolor = 1
+* ---- reporte de resultados en plots/opam_parte_polarizacion/opam_parte_polarizacion_log.txt
+echo REPORTE DE SIMULACION: red de polarizacion > opam_parte_polarizacion_log.txt
+echo Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V >> opam_parte_polarizacion_log.txt
 op
 let iref = (v(vdd)-v(vbn))/120k
 print v(vbn) v(vbp) v(vcn) iref
 show m : id vgs vds vdsat
+let p_pol = -1.8*i(vdd) - 1.8*i(vss)
+let vbn0 = v(vbn)
+let vbp0 = v(vbp)
+let vcn0 = v(vcn)
+echo  >> opam_parte_polarizacion_log.txt
+echo ---- 1) Punto de operacion ---- >> opam_parte_polarizacion_log.txt
+echo Iref = $&iref A >> opam_parte_polarizacion_log.txt
+echo VBN = $&vbn0 V >> opam_parte_polarizacion_log.txt
+echo VBP = $&vbp0 V >> opam_parte_polarizacion_log.txt
+echo VCN = $&vcn0 V >> opam_parte_polarizacion_log.txt
+echo Potencia de la red de polarizacion = $&p_pol W >> opam_parte_polarizacion_log.txt
+echo M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si) >> opam_parte_polarizacion_log.txt
+foreach t mb1 mb2 mb5
+let q0 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam_parte_polarizacion_log.txt
+end
+foreach t mb3 mb4
+let q0 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam_parte_polarizacion_log.txt
+end
 * ---- sensibilidad a la alimentacion positiva
 dc vdd 1.5 2.1 5m
 let iref = (v(vdd)-v(vbn))/120k
@@ -152,6 +189,18 @@ plot iref title 'Iref vs VDD'
 hardcopy iref_vs_vdd.eps iref title 'Iref vs VDD' xlabel 'VDD (V)' ylabel 'Iref (A)'
 plot v(vbn) v(vbp) v(vcn) title 'Voltajes de polarizacion vs VDD'
 hardcopy vpol_vs_vdd.eps v(vbn) v(vbp) v(vcn) title 'Voltajes de polarizacion vs VDD' xlabel 'VDD (V)' ylabel 'V'
+* sensibilidad S = (dI/I)/(dV/V) alrededor de VDD = 1.8 V
+meas dc iref_17 find iref at=1.7
+meas dc iref_18 find iref at=1.8
+meas dc iref_19 find iref at=1.9
+let s_vdd = ((iref_19-iref_17)/iref_18)/(0.2/1.8)
+print s_vdd
+echo  >> opam_parte_polarizacion_log.txt
+echo ---- 2) Sensibilidad a VDD ---- >> opam_parte_polarizacion_log.txt
+echo Iref con VDD = 1.7 V = $&iref_17 A >> opam_parte_polarizacion_log.txt
+echo Iref con VDD = 1.8 V = $&iref_18 A >> opam_parte_polarizacion_log.txt
+echo Iref con VDD = 1.9 V = $&iref_19 A >> opam_parte_polarizacion_log.txt
+echo Sensibilidad S = (dI/I)/(dVDD/VDD) = $&s_vdd >> opam_parte_polarizacion_log.txt
 * ---- sensibilidad a la temperatura
 dc temp -40 125 1
 let iref = (v(vdd)-v(vbn))/120k
@@ -159,5 +208,17 @@ plot iref title 'Iref vs temperatura'
 hardcopy iref_vs_temp.eps iref title 'Iref vs temperatura' xlabel 'T (C)' ylabel 'Iref (A)'
 plot v(vbn) v(vbp) v(vcn) title 'Polarizacion vs temperatura'
 hardcopy vpol_vs_temp.eps v(vbn) v(vbp) v(vcn) title 'Polarizacion vs temperatura' xlabel 'T (C)' ylabel 'V'
+* coeficiente de temperatura promedio de Iref (ppm/C) entre -40 y 125 C
+meas dc iref_m40 find iref at=-40
+meas dc iref_27 find iref at=27
+meas dc iref_125 find iref at=125
+let tc_ppm = (iref_125-iref_m40)/iref_27/165*1e6
+print tc_ppm
+echo  >> opam_parte_polarizacion_log.txt
+echo ---- 3) Temperatura ---- >> opam_parte_polarizacion_log.txt
+echo Iref a -40 C = $&iref_m40 A >> opam_parte_polarizacion_log.txt
+echo Iref a 27 C = $&iref_27 A >> opam_parte_polarizacion_log.txt
+echo Iref a 125 C = $&iref_125 A >> opam_parte_polarizacion_log.txt
+echo Coeficiente de temperatura promedio de Iref = $&tc_ppm ppm/C >> opam_parte_polarizacion_log.txt
 .endc
 "}

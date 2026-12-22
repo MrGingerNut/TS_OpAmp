@@ -1,0 +1,19 @@
+REPORTE DE SIMULACION: espejo de corriente PMOS 40/4 : 40/4
+Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V
+
+---- 1) Punto de operacion (VOUT = 0 V) ----
+Iref = 2.10501E-05 A
+VBP = 0.448054 V
+Iout = 2.13975E-05 A
+M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si)
+mb1 | 2.10501E-05 | 0.000138541 | 2.5855E-07 | 1.07399 | 1.07399 | 0.800529 | 0.238796 | 1
+mb2 | 2.12367E-05 | 0.000139768 | 1.09418E-07 | 1.07399 | 2.24805 | 0.800529 | 0.238796 | 1
+mb3 | 2.1237E-05 | 0.00011999 | 3.88767E-07 | 1.35195 | 1.35195 | 1.01073 | 0.299235 | 1
+mc | 2.13975E-05 | 0.00012077 | 3.3545E-07 | 1.35195 | 1.8 | 1.01073 | 0.299235 | 1
+
+---- 2) Barrido de VOUT (-1.8 a 1.8 V) ----
+Iout en VOUT = 0 = 2.13975E-05 A
+Iout/Iref en VOUT = 0 = 1.0165 (ideal = 1)
+Error de copia = 1.6502 %
+Rout en VOUT = 0 = 2.98109E+06 ohm
+VOUT maximo como fuente de corriente (Iout cae 5 %) = 1.46543 V

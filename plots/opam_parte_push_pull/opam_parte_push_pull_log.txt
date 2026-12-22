@@ -1,0 +1,41 @@
+REPORTE DE SIMULACION: etapa 3 - push-pull clase AB con RL = 10k
+Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V
+
+---- 1) Reposo (VIN = 0 V) ----
+V2T = 1.0601 V
+V2B = -1.29977 V
+VOUT = 0.00350351 V
+Corriente de reposo MON = 8.76577E-05 A
+Corriente de reposo MOP = 8.73074E-05 A
+Potencia de reposo de la etapa = 0.000315568 W
+gm de MON = 0.000620874 S
+gm de MOP = 0.000558936 S
+Rout3 = 1/(gmn+gmp+gdsn+gdsp) = 842.944 ohm
+A3 calculada con RL = 10k = 0.917199 V/V
+M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si)
+mb1 | 2.10501E-05 | 0.000138541 | 2.5855E-07 | 1.07399 | 1.07399 | 0.800529 | 0.238796 | 1
+mb2 | 2.12367E-05 | 0.000139768 | 1.09418E-07 | 1.07399 | 2.24805 | 0.800529 | 0.238796 | 1
+md1 | 4.18868E-05 | 0.000289597 | 2.43821E-06 | 1.0601 | 1.0601 | 0.81254 | 0.199839 | 1
+m7 | 4.14615E-05 | 0.000271557 | 2.82652E-06 | 1.07399 | 0.500232 | 0.800739 | 0.238693 | 1
+mon | 8.76577E-05 | 0.000620874 | 1.7413E-06 | 1.0566 | 1.79649 | 0.817038 | 0.217681 | 1
+mb3 | 2.1237E-05 | 0.00011999 | 3.88767E-07 | 1.35195 | 1.35195 | 1.01073 | 0.299235 | 1
+m6 | 4.18868E-05 | 0.000236729 | 1.26808E-06 | 1.35195 | 0.7399 | 1.01073 | 0.299235 | 1
+md2 | 4.14615E-05 | 0.000268538 | 3.10581E-06 | 1.29977 | 1.29977 | 1.00108 | 0.258003 | 1
+mop | 8.73074E-05 | 0.000558936 | 4.76683E-06 | 1.30327 | 1.8035 | 1.00162 | 0.260261 | 1
+
+---- 2) Transferencia DC (VIN de -1.5 a 1.5 V) ----
+VOUT maximo = 0.760169 V
+VOUT minimo = -0.554774 V
+Ganancia incremental en VIN = 0 = 0.910637 V/V
+Corriente maxima de MON (push) = 0.000110332 A
+Corriente maxima de MOP (pull) = 9.55318E-05 A
+
+---- 3) Ganancia AC ----
+A3 (10 Hz) = -0.813095 dB
+A3 (10 Hz) = 0.910637 V/V
+
+---- 4) Transitorio (senoide de 0.3 V a 10 kHz) ----
+Entrada pico a pico = 0.599996 V
+Salida pico a pico = 0.540427 V
+Ganancia pico a pico = 0.900718 V/V
+Nivel de DC de la salida = 0.00496449 V

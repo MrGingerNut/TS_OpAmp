@@ -1,0 +1,50 @@
+REPORTE DE SIMULACION: op amp opam3 como bloque en 6 configuraciones
+Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V
+
+---- 1) Punto de operacion (x1 seguidor) ----
+VOUT con VIN = 0 (offset) = -0.00474812 V
+Corriente de VDD = 0.000224201 A
+Potencia de un op amp = 0.000807122 W (especificacion: menor que 1 mW)
+
+---- 2) Respuesta en frecuencia medida en lazo cerrado con x1 ----
+A0 (10 Hz) = 73.5029 dB (especificacion: mayor que 50 dB). Incluye el efecto del CMRR
+Frecuencia de ganancia unitaria = 6.7454E+06 Hz
+Margen de fase = 98.642 grados (especificacion: mayor que 60)
+
+---- 3) Configuraciones: ventana de 600 us a 1 ms ----
+
+x1 seguidor (entrada INP)
+... entrada pico a pico = 0.02 V
+... salida pico a pico = 0.0199958 V
+... ganancia pico a pico = 0.999788 V/V (ideal = 1)
+... nivel de DC de la salida = -0.00474816 V
+
+x2 no inversor (entrada IN2)
+... entrada pico a pico = 0.02 V
+... salida pico a pico = 0.219674 V
+... ganancia pico a pico = 10.9837 V/V (ideal = 11)
+... nivel de DC de la salida = -0.0521692 V
+
+x3 inversor (entrada IN3)
+... entrada pico a pico = 0.02 V
+... salida pico a pico = 0.199737 V
+... ganancia pico a pico = 9.98684 V/V (ideal = 10)
+... nivel de DC de la salida = -0.0521721 V
+
+x4 integrador (entrada IN4)
+... entrada pico a pico = 0.4 V
+... salida pico a pico = 0.620266 V
+... ganancia pico a pico = 1.55066 V/V (ideal = 1.57)
+... nivel de DC de la salida = -0.0475097 V
+
+x5 derivador (entrada IN5)
+... entrada pico a pico = 0.08 V
+... salida pico a pico = 0.0511965 V
+... ganancia pico a pico = 0.639956 V/V (ideal = 5.8)
+... nivel de DC de la salida = -0.00474803 V
+
+x6 sumador (entrada INP6)
+... entrada pico a pico = 0.0136791 V
+... salida pico a pico = 0.150267 V
+... ganancia pico a pico = 10.9852 V/V (ideal = 11)
+... nivel de DC de la salida = -0.0521826 V

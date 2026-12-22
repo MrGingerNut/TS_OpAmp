@@ -273,7 +273,7 @@ C {devices/vsource.sym} 450 100 0 0 {name=VCM value="dc 0 ac 0"}
 C {devices/gnd.sym} 450 150 0 0 {name=lg27 lab=GND}
 C {devices/vsource.sym} 450 -170 0 0 {name=VID value="dc 0 ac 1"}
 C {lab_pin.sym} -60 -210 0 0 {name=p29 sig_type=std_logic lab=INP}
-C {code_shown.sym} -2000 -310 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -2300 -1160 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
@@ -282,6 +282,9 @@ shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_par_diferencial
 cd /foss/designs/TS_OpAmp/plots/opam_parte_par_diferencial
 set hcopydevtype = postscript
 set hcopypscolor = 1
+* ---- reporte de resultados en plots/opam_parte_par_diferencial/opam_parte_par_diferencial_log.txt
+echo REPORTE DE SIMULACION: etapa 1 - par diferencial con cola cascodo > opam_parte_par_diferencial_log.txt
+echo Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V >> opam_parte_par_diferencial_log.txt
 * ---- 1) Transferencia DC en lazo abierto
 dc vid -0.1 0.1 0.1m
 plot v(v1) v(d1) title 'V1 y D1 vs Vid (VCM = 0)'
@@ -290,31 +293,116 @@ let ad_dc = deriv(v(v1))
 plot ad_dc title 'dV1/dVid'
 hardcopy ad_dc.eps ad_dc title 'Ganancia incremental dV1/dVid' xlabel 'Vid (V)' ylabel 'dV1/dVid (V/V)'
 * ---- 2) Se fija Vid para que V1 = 0.45 V (lo que pide M6 en el amp completo)
+*      si opam_parte_fuente_comun da otro vq (V1 con V2 = 0), pon ese valor aqui
 meas dc vq when v(v1)=0.45
+set vqs = $&vq
 alter @vid[dc] = $&vq
 op
 print v(inp) v(inn) v(v1) v(d1) v(tail) v(x5) v(vcn)
 show m : id gm gds vds vdsat
+let gm1v = @m.xm1.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let gds1v = @m.xm1.msky130_fd_pr__nfet_g5v0d10v5[gds]
+let gds3v = @m.xm3.msky130_fd_pr__pfet_g5v0d10v5[gds]
+let itail = @m.xm5.msky130_fd_pr__nfet_g5v0d10v5[id]
+let id1 = @m.xm1.msky130_fd_pr__nfet_g5v0d10v5[id]
+let id2 = @m.xm2.msky130_fd_pr__nfet_g5v0d10v5[id]
+let gm2v = @m.xm2.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let gmef = gm1v*gm2v/(gm1v+gm2v)
+let ro1 = 1/(gds3v+gds1v/2)
+let adt = 20*log10(gmef*ro1)
+set gm1s = $&gmef
+let vv1 = v(v1)
+let vd1 = v(d1)
+let vtail = v(tail)
+let vx5 = v(x5)
+echo  >> opam_parte_par_diferencial_log.txt
+echo ---- 1) Punto de operacion con V1 = 0.45 V ---- >> opam_parte_par_diferencial_log.txt
+echo Vid aplicado (offset sistematico) = $vqs V >> opam_parte_par_diferencial_log.txt
+echo V1 = $&vv1 V >> opam_parte_par_diferencial_log.txt
+echo D1 = $&vd1 V >> opam_parte_par_diferencial_log.txt
+echo TAIL = $&vtail V >> opam_parte_par_diferencial_log.txt
+echo X5 = $&vx5 V >> opam_parte_par_diferencial_log.txt
+echo Corriente de cola = $&itail A >> opam_parte_par_diferencial_log.txt
+echo ID de M1 = $&id1 A >> opam_parte_par_diferencial_log.txt
+echo ID de M2 = $&id2 A >> opam_parte_par_diferencial_log.txt
+echo gm1 = $&gm1v S >> opam_parte_par_diferencial_log.txt
+echo Gm efectiva = gm1*gm2/(gm1+gm2) = $&gmef S (cerca de gm1/2) >> opam_parte_par_diferencial_log.txt
+echo Rout1 = 1/(gds3+gds1/2) = $&ro1 ohm >> opam_parte_par_diferencial_log.txt
+echo Ad calculada = Gm*Rout1 = $&adt dB >> opam_parte_par_diferencial_log.txt
+echo M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si) >> opam_parte_par_diferencial_log.txt
+foreach t m1 m2 m5c m5 mb1 mb2 mb5
+let q0 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam_parte_par_diferencial_log.txt
+end
+foreach t m3 m4 mb3 mb4
+let q0 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam_parte_par_diferencial_log.txt
+end
 * ---- 3) Ganancia diferencial (ac en VID)
 ac dec 50 1 1G
 let ad_db = vdb(v1)
 plot ad_db title 'Ad (dB)'
 hardcopy ad_db.eps ad_db xlog title 'Ganancia diferencial Ad' xlabel 'f (Hz)' ylabel 'Ad (dB)'
-meas ac Ad_dB find ad_db at=10
+meas ac ad0 find ad_db at=10
+let ad3 = ad0 - 3
+meas ac f3db when ad_db=$&ad3
+set ad0s = $&ad0
+let adv = 10^(ad0/20)
+let rout1s = adv/$gm1s
+echo  >> opam_parte_par_diferencial_log.txt
+echo ---- 2) Ganancia diferencial ---- >> opam_parte_par_diferencial_log.txt
+echo Ad (10 Hz) = $&ad0 dB >> opam_parte_par_diferencial_log.txt
+echo Ad (10 Hz) = $&adv V/V >> opam_parte_par_diferencial_log.txt
+echo Rout1 simulada = Ad/Gm = $&rout1s ohm >> opam_parte_par_diferencial_log.txt
+echo Ancho de banda a -3 dB (sin carga) = $&f3db Hz >> opam_parte_par_diferencial_log.txt
 * ---- 4) Ganancia en modo comun (ac en VCM)
 alter @vid[acmag] = 0
 alter @vcm[acmag] = 1
 ac dec 50 1 1G
 let acm_db = vdb(v1)
-meas ac Acm_dB find acm_db at=10
+meas ac acm0 find acm_db at=10
 let cmrr_db = ac1.ad_db - acm_db
 plot cmrr_db title 'CMRR (dB)'
 hardcopy cmrr_db.eps cmrr_db xlog title 'CMRR' xlabel 'f (Hz)' ylabel 'CMRR (dB)'
-meas ac CMRR_dB find cmrr_db at=10
+meas ac cmrr0 find cmrr_db at=10
+echo  >> opam_parte_par_diferencial_log.txt
+echo ---- 3) Modo comun ---- >> opam_parte_par_diferencial_log.txt
+echo Acm (10 Hz) = $&acm0 dB >> opam_parte_par_diferencial_log.txt
+echo CMRR (10 Hz) = $&cmrr0 dB >> opam_parte_par_diferencial_log.txt
 * ---- 5) Rango de entrada en modo comun
 alter @vcm[acmag] = 0
+save @m.xm5.msky130_fd_pr__nfet_g5v0d10v5[id]
 dc vcm -1.8 1.8 5m
+let it = @m.xm5.msky130_fd_pr__nfet_g5v0d10v5[id]
 plot v(tail) v(x5) v(v1) title 'ICMR: la cola debe seguir saturada'
 hardcopy icmr.eps v(tail) v(x5) v(v1) title 'ICMR: TAIL, X5 y V1 vs VCM' xlabel 'VCM (V)' ylabel 'V'
+meas dc it0 find it at=0
+let itl = 0.95*it0
+meas dc vcmmin when it=$&itl
+meas dc v1a find v(v1) at=-0.3
+meas dc v1b find v(v1) at=0.3
+let vds1 = v(v1) - v(tail)
+let vds1h = vds1[length(vds1)-1]
+echo  >> opam_parte_par_diferencial_log.txt
+echo ---- 4) Rango de entrada en modo comun ---- >> opam_parte_par_diferencial_log.txt
+echo Corriente de cola en VCM = 0 = $&it0 A >> opam_parte_par_diferencial_log.txt
+echo VCM minimo (la cola cae 5 %) = $&vcmmin V >> opam_parte_par_diferencial_log.txt
+echo V1 con VCM = -0.3 V = $&v1a V >> opam_parte_par_diferencial_log.txt
+echo V1 con VCM = +0.3 V = $&v1b V >> opam_parte_par_diferencial_log.txt
+echo VDS de M1 con VCM = 1.8 V = $&vds1h V (saturado si es mayor que su VDSsat) >> opam_parte_par_diferencial_log.txt
 .endc
 "}

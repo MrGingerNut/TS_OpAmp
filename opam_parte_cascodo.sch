@@ -211,7 +211,7 @@ C {devices/vsource.sym} 80 100 0 0 {name=VAM2 value=0}
 C {lab_pin.sym} 260 0 0 0 {name=p21 sig_type=std_logic lab=VOUT}
 C {devices/vsource.sym} 260 60 0 0 {name=VX value=0}
 C {devices/gnd.sym} 260 110 0 0 {name=lg23 lab=GND}
-C {code_shown.sym} -2270 100 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -2450 -350 0 0 {name=s1 only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .control
 save all
@@ -220,22 +220,77 @@ shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_cascodo
 cd /foss/designs/TS_OpAmp/plots/opam_parte_cascodo
 set hcopydevtype = postscript
 set hcopypscolor = 1
+* ---- reporte de resultados en plots/opam_parte_cascodo/opam_parte_cascodo_log.txt
+echo REPORTE DE SIMULACION: fuente de cola cascodo (M5C + M5) contra espejo simple (MS) > opam_parte_cascodo_log.txt
+echo Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V >> opam_parte_cascodo_log.txt
 op
 print v(vcn) v(x5) i(vam1) i(vam2)
+let vcn0 = v(vcn)
+let vx50 = v(x5)
+let ic0 = i(vam1)
+let is0 = i(vam2)
+echo  >> opam_parte_cascodo_log.txt
+echo ---- 1) Punto de operacion (VOUT = 0 V) ---- >> opam_parte_cascodo_log.txt
+echo VCN = $&vcn0 V >> opam_parte_cascodo_log.txt
+echo V(X5) = $&vx50 V >> opam_parte_cascodo_log.txt
+echo Iout cascodo = $&ic0 A >> opam_parte_cascodo_log.txt
+echo Iout simple = $&is0 A >> opam_parte_cascodo_log.txt
+echo M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si) >> opam_parte_cascodo_log.txt
+foreach t m5c m5 ms mb1 mb2 mb5
+let q0 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam_parte_cascodo_log.txt
+end
+foreach t mb3 mb4
+let q0 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam_parte_cascodo_log.txt
+end
 dc vx -1.8 1.8 2m
 let icas = i(vam1)
 let isim = i(vam2)
+meas dc ic0b find icas at=0
+meas dc is0b find isim at=0
 let rcas = 1/deriv(icas)
 let rsim = 1/deriv(isim)
+let rcas_abs = abs(rcas)
+let rsim_abs = abs(rsim)
 plot icas isim title 'Iout vs VOUT: cascodo vs simple'
 hardcopy iout_cascodo_vs_simple.eps icas isim title 'Iout vs VOUT: cascodo vs simple' xlabel 'VOUT (V)' ylabel 'Iout (A)'
-plot rcas rsim ylog title 'Rout: cascodo vs simple'
-hardcopy rout_cascodo_vs_simple.eps rcas rsim ylog title 'Rout: cascodo vs simple' xlabel 'VOUT (V)' ylabel 'Rout (ohm)'
+plot rcas_abs rsim_abs ylog title 'Rout: cascodo vs simple'
+hardcopy rout_cascodo_vs_simple.eps rcas_abs rsim_abs ylog title 'Rout: cascodo vs simple' xlabel 'VOUT (V)' ylabel 'Rout (ohm)'
 plot v(x5) title 'Nodo intermedio X5 (M5 debe tener VDS > VDSsat)'
 hardcopy nodo_x5.eps v(x5) title 'Nodo intermedio X5' xlabel 'VOUT (V)' ylabel 'V(X5) (V)'
 meas dc rcas0 find rcas at=-0.9
 meas dc rsim0 find rsim at=-0.9
 let ganancia_rout = rcas0/rsim0
 print ganancia_rout
+meas dc ic09 find icas at=-0.9
+meas dc is09 find isim at=-0.9
+let iclim = 0.95*ic0b
+let islim = 0.95*is0b
+meas dc vmin_cas when icas=$&iclim
+meas dc vmin_sim when isim=$&islim
+echo  >> opam_parte_cascodo_log.txt
+echo ---- 2) Barrido de VOUT (valores en VOUT = -0.9 V que es el voltaje de TAIL) ---- >> opam_parte_cascodo_log.txt
+echo Iout cascodo = $&ic09 A >> opam_parte_cascodo_log.txt
+echo Iout simple = $&is09 A >> opam_parte_cascodo_log.txt
+echo Rout cascodo = $&rcas0 ohm >> opam_parte_cascodo_log.txt
+echo Rout simple = $&rsim0 ohm >> opam_parte_cascodo_log.txt
+echo Mejora Rout cascodo/simple = $&ganancia_rout >> opam_parte_cascodo_log.txt
+echo VOUT minimo cascodo (Iout cae 5 %) = $&vmin_cas V >> opam_parte_cascodo_log.txt
+echo VOUT minimo simple (Iout cae 5 %) = $&vmin_sim V >> opam_parte_cascodo_log.txt
 .endc
 "}

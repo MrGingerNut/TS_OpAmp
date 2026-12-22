@@ -60,9 +60,9 @@ N 560 80 560 150 {lab=V2B}
 N 520 150 560 150 {lab=V2B}
 N 560 150 780 150 {lab=V2B}
 N 520 110 520 150 {lab=V2B}
-N 520 220 540 220 {lab=V2B}
-N 540 220 540 250 {lab=V2B}
-N 520 250 540 250 {lab=V2B}
+N 520 280 540 280 {lab=VSS}
+N 540 250 540 280 {lab=VSS}
+N 520 250 540 250 {lab=VSS}
 N 350 130 350 150 {lab=GND}
 N 350 -10 350 70 {lab=V2}
 N 820 -150 840 -150 {lab=VOUT}
@@ -242,10 +242,59 @@ shell mkdir -p /foss/designs/TS_OpAmp/plots/opam_parte_push_pull
 cd /foss/designs/TS_OpAmp/plots/opam_parte_push_pull
 set hcopydevtype = postscript
 set hcopypscolor = 1
+* ---- reporte de resultados en plots/opam_parte_push_pull/opam_parte_push_pull_log.txt
+echo REPORTE DE SIMULACION: etapa 3 - push-pull clase AB con RL = 10k > opam_parte_push_pull_log.txt
+echo Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V >> opam_parte_push_pull_log.txt
 * ---- 1) Corriente de reposo
 op
 print v(v2t) v(v2) v(v2b) v(vout) @m.xmon.msky130_fd_pr__nfet_g5v0d10v5[id]
 show m : id gm gds vgs vds vdsat
+let iq = @m.xmon.msky130_fd_pr__nfet_g5v0d10v5[id]
+let ip = @m.xmop.msky130_fd_pr__pfet_g5v0d10v5[id]
+let gmn = @m.xmon.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let gmp = @m.xmop.msky130_fd_pr__pfet_g5v0d10v5[gm]
+let gsum = gmn + gmp + @m.xmon.msky130_fd_pr__nfet_g5v0d10v5[gds] + @m.xmop.msky130_fd_pr__pfet_g5v0d10v5[gds]
+let ro3 = 1/gsum
+let a3t = (gmn+gmp)/(gsum+1/10k)
+let vv2t = v(v2t)
+let vv2b = v(v2b)
+let vvo = v(vout)
+let pq = 3.6*iq
+echo  >> opam_parte_push_pull_log.txt
+echo ---- 1) Reposo (VIN = 0 V) ---- >> opam_parte_push_pull_log.txt
+echo V2T = $&vv2t V >> opam_parte_push_pull_log.txt
+echo V2B = $&vv2b V >> opam_parte_push_pull_log.txt
+echo VOUT = $&vvo V >> opam_parte_push_pull_log.txt
+echo Corriente de reposo MON = $&iq A >> opam_parte_push_pull_log.txt
+echo Corriente de reposo MOP = $&ip A >> opam_parte_push_pull_log.txt
+echo Potencia de reposo de la etapa = $&pq W >> opam_parte_push_pull_log.txt
+echo gm de MON = $&gmn S >> opam_parte_push_pull_log.txt
+echo gm de MOP = $&gmp S >> opam_parte_push_pull_log.txt
+echo Rout3 = 1/(gmn+gmp+gdsn+gdsp) = $&ro3 ohm >> opam_parte_push_pull_log.txt
+echo A3 calculada con RL = 10k = $&a3t V/V >> opam_parte_push_pull_log.txt
+echo M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si) >> opam_parte_push_pull_log.txt
+foreach t mb1 mb2 md1 m7 mon
+let q0 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__nfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam_parte_push_pull_log.txt
+end
+foreach t mb3 m6 md2 mop
+let q0 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[id]
+let q1 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gm]
+let q2 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[gds]
+let q3 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vgs]
+let q4 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vds]
+let q5 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vth]
+let q6 = @m.x\{$t\}.msky130_fd_pr__pfet_g5v0d10v5[vdsat]
+let q7 = q4 gt q6
+echo \{$t\} | $&q0 | $&q1 | $&q2 | $&q3 | $&q4 | $&q5 | $&q6 | $&q7 >> opam_parte_push_pull_log.txt
+end
 * ---- 2) Transferencia y excursion (RL = 10k)
 dc vin -1.5 1.5 1m
 let a3 = deriv(v(vout))
@@ -259,15 +308,40 @@ plot imon imop title 'Corriente por MON (push) y MOP (pull)'
 hardcopy corrientes_mon_mop.eps imon imop title 'Corriente de MON (push) y MOP (pull)' xlabel 'VIN (V)' ylabel 'ID (A)'
 meas dc vomax max v(vout)
 meas dc vomin min v(vout)
+meas dc imonmax max imon
+meas dc imopmax max imop
+meas dc a3dc find a3 at=0
+echo  >> opam_parte_push_pull_log.txt
+echo ---- 2) Transferencia DC (VIN de -1.5 a 1.5 V) ---- >> opam_parte_push_pull_log.txt
+echo VOUT maximo = $&vomax V >> opam_parte_push_pull_log.txt
+echo VOUT minimo = $&vomin V >> opam_parte_push_pull_log.txt
+echo Ganancia incremental en VIN = 0 = $&a3dc V/V >> opam_parte_push_pull_log.txt
+echo Corriente maxima de MON (push) = $&imonmax A >> opam_parte_push_pull_log.txt
+echo Corriente maxima de MOP (pull) = $&imopmax A >> opam_parte_push_pull_log.txt
 * ---- 3) Ganancia AC alrededor de 0 V
 ac dec 50 1 1G
 let a3_db = vdb(vout)
-meas ac A3_dB find a3_db at=10
+meas ac a30 find a3_db at=10
+let a3v = 10^(a30/20)
+echo  >> opam_parte_push_pull_log.txt
+echo ---- 3) Ganancia AC ---- >> opam_parte_push_pull_log.txt
+echo A3 (10 Hz) = $&a30 dB >> opam_parte_push_pull_log.txt
+echo A3 (10 Hz) = $&a3v V/V >> opam_parte_push_pull_log.txt
 plot a3_db title 'A3 (dB)'
 hardcopy a3_db.eps a3_db xlog title 'Ganancia A3' xlabel 'f (Hz)' ylabel 'A3 (dB)'
 * ---- 4) Senoide de 0.3 V: sin distorsion de cruce
 tran 0.2u 300u
 plot v(v2) v(vout) title 'Entrada y salida del push-pull'
 hardcopy tran_push_pull.eps v(v2) v(vout) title 'Entrada (V2) y salida del push-pull' xlabel 't (s)' ylabel 'V'
+meas tran vipp pp v(v2) from=100u to=300u
+meas tran vopp pp v(vout) from=100u to=300u
+meas tran voavg avg v(vout) from=100u to=300u
+let a3tr = vopp/vipp
+echo  >> opam_parte_push_pull_log.txt
+echo ---- 4) Transitorio (senoide de 0.3 V a 10 kHz) ---- >> opam_parte_push_pull_log.txt
+echo Entrada pico a pico = $&vipp V >> opam_parte_push_pull_log.txt
+echo Salida pico a pico = $&vopp V >> opam_parte_push_pull_log.txt
+echo Ganancia pico a pico = $&a3tr V/V >> opam_parte_push_pull_log.txt
+echo Nivel de DC de la salida = $&voavg V >> opam_parte_push_pull_log.txt
 .endc
 "}

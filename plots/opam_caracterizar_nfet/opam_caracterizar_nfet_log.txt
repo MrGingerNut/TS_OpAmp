@@ -1,0 +1,28 @@
+REPORTE DE SIMULACION: caracterizacion nfet_g5v0d10v5 W/L = 10/2
+Unidades SI. Esquina tt. T = 27 C salvo que se indique. Source y bulk a 0 V
+
+---- 1) Triodo (VDS = 0.1 V) ----
+Vth por extrapolacion de gm maximo = 0.819787 V
+gm maximo en triodo = 6.03396E-05 S
+
+---- 2) Saturacion (VDS = 1.8 V) ----
+ID con VGS = 1.8 V = 0.000222713 A
+gm con VGS = 1.8 V = 0.000408992 S
+gm/ID maximo (inversion debil) = 18.6714 1/V
+
+---- 3) Punto de operacion VGS = 1.1 V y VDS = 0.9 V ----
+ID = 2.41349E-05 A
+gm = 0.00014442 S
+gds = 4.22017E-07 S
+ro = 1/gds = 2.36958E+06 ohm
+ganancia intrinseca gm*ro = 342.215 V/V
+gm/ID = 5.98389 1/V
+lambda = gds/ID = 0.0174858 1/V
+kp efectivo = gm^2/(2*ID)*(L/W) = 8.64196E-05 A/V^2
+fT = gm/(2*pi*Cgg) = 5.42672E+08 Hz
+Vth (modelo) = 0.797593 V
+VDSsat = 0.234316 V
+gmbs = 5.6416E-05 S
+Cgg = 4.23557E-14 F
+Cgs = 3.48297E-14 F
+Cgd = 6.19975E-17 F

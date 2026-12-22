@@ -1,0 +1,27 @@
+REPORTE DE SIMULACION: etapa 2 - fuente comun con carga activa
+Unidades SI. Esquina tt. T = 27 C salvo que se indique. VDD = +1.8 V y VSS = -1.8 V
+
+---- 1) Punto de operacion con V2 = 0 V ----
+V1 necesario para V2 = 0 = 0.449867 V
+V2T = 1.05834 V
+V2 = -0.000298075 V
+V2B = -1.30006 V
+ID de M6 = 4.14607E-05 A
+ID de M7 = 4.14607E-05 A
+gm6 = 0.000235681 S
+Rout2 = 1/(gds6+gds7) = 244942 ohm
+A2 calculada = gm6*Rout2 = 35.2277 dB
+M | ID | gm | gds | VGS | VDS | Vth | VDSsat | saturado (1 = si)
+mb1 | 2.10501E-05 | 0.000138541 | 2.5855E-07 | 1.07399 | 1.07399 | 0.800529 | 0.238796 | 1
+md1 | 4.14607E-05 | 0.000288167 | 2.41745E-06 | 1.05864 | 1.05863 | 0.81254 | 0.198943 | 1
+m7 | 4.14607E-05 | 0.000271548 | 2.83183E-06 | 1.07399 | 0.499937 | 0.800739 | 0.238693 | 1
+m6 | 4.14607E-05 | 0.000235681 | 1.25077E-06 | 1.35013 | 0.741661 | 1.01073 | 0.297764 | 1
+md2 | 4.14607E-05 | 0.000268536 | 3.10575E-06 | 1.29976 | 1.29976 | 1.00108 | 0.258001 | 1
+
+---- 2) Ganancia ----
+A2 (10 Hz) = 35.2643 dB
+A2 (10 Hz) = 57.9717 V/V (inversora)
+Rout2 simulada = A2/gm6 = 245975 ohm
+Ancho de banda a -3 dB (sin carga) = 4.1282E+06 Hz
+V2 maximo en el barrido DC = 0.663672 V
+V2 minimo en el barrido DC = -1.18724 V
